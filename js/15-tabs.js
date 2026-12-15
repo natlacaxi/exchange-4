@@ -5,7 +5,7 @@ Object.assign(IC,{
  ppl:'<circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M19 7v6M16 10h6"/>'});
 const TABS=[['msg','Messages'],['com','Communauté'],['ppl','Personnes']];
 $('#tabs').append(...TABS.map(([k,l])=>{const b=h('button');b.dataset.t=k;b.innerHTML=ic(k)+`<span>${l}</span><b hidden></b>`;b.onclick=()=>setTab(k);return b}));
-function setTab(t){document.body.dataset.tab=t;W('tab',t);$('#tabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));
+function setTab(t){const pn=document.getElementById({msg:'rows',com:'cbody',ppl:'prows'}[t]);if(pn)fx(pn);document.body.dataset.tab=t;W('tab',t);$('#tabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));
  if(t==='com'){cmStart();cmList()}if(t==='ppl'){if(!PP.done)pRun();pDraw()}if(t==='msg')renderList();tabBadges()}
 function tabBadges(){if(!S.me)return;const n=Object.keys(S.chats).reduce((a,c)=>a+unread(c),0),lounge=CM.on&&!(CM.view&&CM.view.k==='l')&&CM.lng.some(m=>m.ts>CM.seen&&m.from!==S.me);
  const set1=(k,v,txt)=>{const b=$(`#tabs [data-t=${k}] b`);if(b){b.hidden=!v;b.textContent=txt||''}};set1('msg',n,n>99?'99+':n);set1('com',lounge,'')}

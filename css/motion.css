@@ -1,0 +1,67 @@
+/* ===== Animations de transition ===== */
+:root{--ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.56,.64,1)}
+/* ouverture : la carte de connexion monte, le logo rebondit, le contenu arrive en cascade */
+.auth-card{animation:cardIn .7s var(--ease) both}
+.auth-logo{animation:logoPop .9s var(--spring) .15s both}
+.auth-card h1{animation:rise .6s var(--ease) .3s both}.auth-tag{animation:rise .6s var(--ease) .4s both}
+.auth-form>*{animation:rise .55s var(--ease) both}
+.auth-form>:nth-child(1){animation-delay:.25s}.auth-form>:nth-child(2){animation-delay:.32s}.auth-form>:nth-child(3){animation-delay:.39s}.auth-form>:nth-child(n+4){animation-delay:.46s}
+.auth-wrap>.fine{animation:fade .8s ease .7s both}
+@keyframes cardIn{from{opacity:0;transform:translateY(34px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes logoPop{0%{opacity:0;transform:scale(.4) rotate(-12deg)}100%{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+/* changement d'étape (connexion / création / double authentification) */
+.stp{animation:stepIn .45s var(--ease) both}.stp.back{animation-name:stepBack}
+@keyframes stepIn{from{opacity:0;transform:translateX(34px)}to{opacity:1;transform:none}}
+@keyframes stepBack{from{opacity:0;transform:translateX(-34px)}to{opacity:1;transform:none}}
+.seg{position:relative}.seg button{transition:background .25s var(--ease),color .25s,transform .15s}.seg button:active{transform:scale(.96)}
+.cell{animation:cellIn .4s var(--spring) both}
+.cell:nth-child(2){animation-delay:.04s}.cell:nth-child(3){animation-delay:.08s}.cell:nth-child(4){animation-delay:.12s}.cell:nth-child(5){animation-delay:.16s}.cell:nth-child(6){animation-delay:.2s}
+@keyframes cellIn{from{opacity:0;transform:translateY(10px) scale(.8)}to{opacity:1;transform:none}}
+.cell:not(:placeholder-shown):not(:focus){background:color-mix(in srgb,var(--brand) 16%,var(--fill))}
+.btn-main{transition:opacity .2s,transform .15s var(--spring),box-shadow .2s}.btn-main:not(:disabled){box-shadow:0 6px 18px color-mix(in srgb,var(--brand) 35%,transparent)}
+.msg-err:not(:empty){animation:errIn .35s var(--spring)}@keyframes errIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+/* sortie du splash / connexion → application */
+#splash{transition:opacity .6s ease,transform .6s var(--ease)}#splash.o{transform:scale(1.06)}
+.s #app{animation:appIn .6s var(--ease) both}@keyframes appIn{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
+/* onglets : changement de panneau + indicateur */
+.pane,#cdet{will-change:transform}
+body[data-tab=msg] #list,body[data-tab=com] #comm,body[data-tab=ppl] #ppl{animation:tabIn .42s var(--ease) both}
+@keyframes tabIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+#tabs button svg{transition:transform .3s var(--spring)}#tabs button[aria-selected=true] svg{transform:translateY(-1px) scale(1.14)}
+#tabs button:active svg{transform:scale(.85)}
+#tabs b{animation:badge .4s var(--spring)}@keyframes badge{from{transform:scale(0)}to{transform:none}}
+/* listes : cascade d'entrée (classe .fx posée par le script au changement d'onglet / ouverture) */
+.fx .crow,.fx .lcard,.fx .chips,.fx .post,.fx .lm{animation:rowIn .5s var(--ease) both}
+.fx .crow:nth-child(2),.fx .post:nth-child(2){animation-delay:.04s}.fx .crow:nth-child(3),.fx .post:nth-child(3){animation-delay:.08s}.fx .crow:nth-child(4),.fx .post:nth-child(4){animation-delay:.12s}.fx .crow:nth-child(5),.fx .post:nth-child(5){animation-delay:.16s}.fx .crow:nth-child(6){animation-delay:.2s}.fx .crow:nth-child(n+7){animation-delay:.24s}
+@keyframes rowIn{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+.crow{transition:background .2s}.lcard,.chip,.fbtn,.gl,.pact button{transition:transform .2s var(--spring),background .2s,color .2s}
+.chip:active,.fbtn:active,.gl:active{transform:scale(.93)}
+.chip[aria-pressed=true]{animation:chipOn .35s var(--spring)}@keyframes chipOn{from{transform:scale(.88)}to{transform:none}}
+.pact .on{animation:heart .45s var(--spring)}@keyframes heart{0%{transform:scale(.6)}60%{transform:scale(1.35)}100%{transform:none}}
+/* conversation : ouverture, bulles, réactions */
+#chat,#cdet{transition:transform .42s var(--ease),opacity .3s}
+.fx .row{animation:bubIn .45s var(--ease) both}
+.row.nw{animation:bubNew .5s var(--spring) both}
+.row.me.nw{transform-origin:100% 100%}.row.them.nw{transform-origin:0 100%}
+@keyframes bubIn{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes bubNew{from{opacity:0;transform:translateY(18px) scale(.7)}to{opacity:1;transform:none}}
+.rx{animation:pop .4s var(--spring)}@keyframes pop{from{transform:scale(0)}to{transform:none}}
+.st{animation:fade .3s}
+#snd,#csnd{animation:sendIn .3s var(--spring)}@keyframes sendIn{from{transform:scale(.3) rotate(-90deg);opacity:0}to{transform:none;opacity:1}}
+#snd:active,#csnd:active{transform:scale(.85)}
+/* fenêtres, menus, feuilles, toasts */
+.mod{animation:fade .25s ease both}.mc{animation:modalIn .45s var(--spring) both}
+@keyframes modalIn{from{opacity:0;transform:translateY(30px) scale(.9)}to{opacity:1;transform:none}}
+.ov{animation:fade .2s ease}.menu{animation:menuIn .32s var(--spring) both;transform-origin:top right}
+@keyframes menuIn{from{opacity:0;transform:scale(.75)}to{opacity:1;transform:none}}
+.emo button{transition:transform .2s var(--spring)}.emo button:hover{transform:scale(1.3) translateY(-3px)}
+.sheet{transition:transform .5s var(--ease)}
+.srow,.grp{transition:background .2s}
+.lb{animation:fade .25s}.lb img{animation:modalIn .45s var(--spring)}
+#toast{transition:transform .5s var(--spring)}
+.av{transition:transform .25s var(--spring)}.crow:active .av{transform:scale(.92)}
+.sw,.sw::after{transition:background .25s,transform .3s var(--spring)}
+.spin{animation:rot .7s linear infinite}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

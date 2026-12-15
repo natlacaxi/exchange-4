@@ -16,8 +16,8 @@ function cmList(){const b=$('#cbody'),y=b.scrollTop;b.textContent='';
   hd.append(h('div','cn',t.title),h('div','ct',fmtL(t.last)));bd.append(hd,h('div','cp',snip(t.body,140)||'…'),h('div','tmeta',`${k[2]} ${k[1]} · ${name(t.by)} · ${pl(t.n||0,'réponse')}`));r.append(bd);b.append(r)});
  if(!a.length)b.append(h('div','empty','Aucun sujet ici pour l’instant. Touche ✎ pour en lancer un.'));b.scrollTop=y}
 const openPane=()=>{$('#cdet').classList.add('open');history.replaceState(null,'',location.pathname)};
-function openLounge(){CM.view={k:'l'};if(CM.off){CM.off();CM.off=null}CM.seen=Date.now();W('lseen',CM.seen);$('#cinp').placeholder='Message au salon';openPane();cmDetail(true);tabBadges()}
-function openTopic(id){CM.view={k:'t',id};if(CM.off)CM.off();$('#cinp').placeholder='Répondre au sujet';
+function openLounge(){fx($('#cmsgs'));CM.view={k:'l'};if(CM.off){CM.off();CM.off=null}CM.seen=Date.now();W('lseen',CM.seen);$('#cinp').placeholder='Message au salon';openPane();cmDetail(true);tabBadges()}
+function openTopic(id){fx($('#cmsgs'));CM.view={k:'t',id};if(CM.off)CM.off();$('#cinp').placeholder='Répondre au sujet';
  CM.off=onValue(ref(db,'topicPosts/'+id),s=>{const a=[];s.forEach(c=>{a.push({id:c.key,...c.val()})});CM.posts[id]=a.sort((x,y)=>x.ts-y.ts);a.forEach(p=>loadPub(p.by));cmDetail()},()=>{});openPane();cmDetail(true)}
 function cmClose(){$('#cdet').classList.remove('open');if(CM.off){CM.off();CM.off=null}CM.view=null}
 $('#cback').onclick=cmClose;

@@ -25,3 +25,19 @@
 .chk{display:flex;gap:10px;align-items:center;justify-content:center;font-size:15px;color:var(--sub);margin:14px 0 4px}
 .spin{width:18px;height:18px;border:2.5px solid currentColor;border-right-color:transparent;border-radius:50%;animation:rot .7s linear infinite;display:inline-block;vertical-align:-3px}
 @keyframes rot{to{transform:rotate(1turn)}}
+/* ----- Disposition selon l'écran : portrait = empilé, paysage = 2 colonnes (logo | formulaire) ----- */
+.auth-brand{display:flex;flex-direction:column;align-items:center}
+.auth-form{min-width:0}
+@media(orientation:landscape) and (min-width:700px){
+ .auth-wrap{max-width:920px}
+ .auth-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);align-items:center;padding:clamp(24px,5vh,44px) clamp(28px,4vw,48px);text-align:left;border-radius:36px}
+ .auth-brand{text-align:center}
+ .auth-logo{width:clamp(84px,24vh,150px);height:clamp(84px,24vh,150px);border-radius:24%}
+ .auth-card h1{font-size:clamp(28px,6vh,40px)}
+ .auth-tag{margin-bottom:0}
+ .cells{justify-content:flex-start}
+ .cell{max-width:56px}
+ .linkbtn{margin-left:0;margin-right:0;text-align:left}
+}
+@media(orientation:landscape) and (max-height:520px){#auth{padding-top:calc(8px + var(--sat));padding-bottom:calc(8px + var(--sab))}.auth-wrap{gap:8px}.auth-card{padding-block:18px}.lead{margin-bottom:10px}.msg-err{min-height:16px;margin:4px 0}.btn-main{padding:11px}}
+@media(orientation:portrait){.auth-card{padding:34px 24px 26px}.auth-logo{width:96px;height:96px}}

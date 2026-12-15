@@ -1,7 +1,7 @@
 /* ===== Connexion / création ===== */
 let step='login',busy=false;const C={};
 const err=t=>{$('#err').textContent=t||''},shakeIt=el=>{el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')};
-function mk(box){const cs=[];for(let i=0;i<6;i++){const e=h('input','cell');e.inputMode='numeric';e.maxLength=1;e.autocomplete='off';e.setAttribute('aria-label',(i+1)+'/6');box.append(e);cs.push(e)}
+function mk(box){const cs=[];for(let i=0;i<6;i++){const e=h('input','cell');e.inputMode='numeric';e.maxLength=1;e.autocomplete='off';e.placeholder=' ';e.setAttribute('aria-label',(i+1)+'/6');box.append(e);cs.push(e)}
  cs.forEach((c,i)=>{c.oninput=()=>{c.value=c.value.replace(/\D/g,'').slice(-1);if(c.value&&i<5)cs[i+1].focus();err();refresh()};
   c.onkeydown=e=>{if(e.key==='Backspace'&&!c.value&&i>0){cs[i-1].value='';cs[i-1].focus();refresh()}else if(e.key==='ArrowLeft'&&i>0)cs[i-1].focus();else if(e.key==='ArrowRight'&&i<5)cs[i+1].focus();else if(e.key==='Enter')go()};
   c.onpaste=e=>{const d=(e.clipboardData.getData('text')||'').replace(/\D/g,'').slice(0,6);if(!d)return;e.preventDefault();[...d].forEach((x,k)=>cs[k].value=x);cs[Math.min(d.length,5)].focus();refresh()}});return cs}
@@ -14,9 +14,10 @@ function ready(){if(busy)return false;const v=x=>$(x).value.trim();
  return val(C[1]).length===6&&(!$('#tf').checked||val(C[2]).length===6)}
 function refresh(){$('#authBtn').disabled=!ready()}
 const TXT={login:['Entre ton code à 6 chiffres pour retrouver tes messages.','Se connecter','Sur cet appareil, la connexion est mémorisée.'],tfa:['Double authentification : entre ton second code à 6 chiffres.','Valider',''],1:['Étape 1 sur 3 — Qui es-tu ?','Continuer',''],2:['Étape 2 sur 3 — Comment te joindre ?','Continuer','Ton e-mail et ton téléphone restent privés.'],3:['Étape 3 sur 3 — Choisis un code à 6 chiffres. Ce sera ta seule clé d’accès, note-le bien.','Créer mon compte','Si quelqu’un connaît ton code, il peut lire tes messages.']};
-function setStep(s){step=s;const lg=s==='login'||s==='tfa',n=lg?0:s;['s0','s1','s2','s3'].forEach((id,i)=>$('#'+id).hidden=i!==n);
+let prevStep=null;const ORD=['login','tfa',1,2,3];
+function setStep(s){const back=prevStep!==null&&ORD.indexOf(s)<ORD.indexOf(prevStep);prevStep=s;step=s;const lg=s==='login'||s==='tfa',n=lg?0:s;['s0','s1','s2','s3'].forEach((id,i)=>$('#'+id).hidden=i!==n);
  $('#tLogin').setAttribute('aria-selected',lg);$('#tCreate').setAttribute('aria-selected',!lg);
- $('#lead').textContent=TXT[s][0];$('#authBtn').textContent=TXT[s][1];$('#fine').textContent=TXT[s][2];
+ $('#lead').textContent=TXT[s][0];document.querySelectorAll('#lead,#s0,#s1,#s2,#s3').forEach(e=>{e.classList.remove('stp','back');void e.offsetWidth;if(!e.hidden)e.classList.add('stp');if(back)e.classList.add('back')});$('#authBtn').textContent=TXT[s][1];$('#fine').textContent=TXT[s][2];
  $('#em').hidden=s!=='login'||!!remembered;$('#other').hidden=!(s==='login'&&remembered);$('#bk').hidden=!(s===2||s===3||s==='tfa');
  C[0].forEach(c=>c.type='password');C[1].forEach(c=>c.type='text');C[2].forEach(c=>c.type='text');
  if(s!=='tfa'||true){clr(C[0])}err();refresh();

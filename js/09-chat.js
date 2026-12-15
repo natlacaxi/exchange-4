@@ -1,5 +1,6 @@
 /* ===== Conversation ===== */
-function openChat(c){S.cur=c;S.fresh=1;S.rep=null;$('#repbar').hidden=true;$('#chat').classList.add('open');history.replaceState(null,'','#'+c);const o=S.chats[c].with;if(!S.chats[c].g)loadPub(o);renderChat();markRead();renderList()}
+function fx(el){el.classList.add('fx');clearTimeout(el._fx);el._fx=setTimeout(()=>el.classList.remove('fx'),900)}
+function openChat(c){S.cur=c;S.cnt=S.cnt||{};S.cnt[c]=0;fx($('#msgs'));S.fresh=1;S.rep=null;$('#repbar').hidden=true;$('#chat').classList.add('open');history.replaceState(null,'','#'+c);const o=S.chats[c].with;if(!S.chats[c].g)loadPub(o);renderChat();markRead();renderList()}
 $('#back').onclick=()=>{S.cur=null;$('#chat').classList.remove('open');history.replaceState(null,'',location.pathname);renderList()};
 $('#vid').onclick=()=>toast('Appels vidéo bientôt disponibles.');
 function renderChat(){const c=S.cur;if(!c)return;const o=S.chats[c].with,p=S.pubs[o]||{};
@@ -19,6 +20,7 @@ function renderChat(){const c=S.cur;if(!c)return;const o=S.chats[c].with,p=S.pub
   if(S.chats[c].g&&!mine&&!m.del&&(i===0||arr[i-1].from!==m.from||m.ts-arr[i-1].ts>18e4))box.append(h('div','snm',name(m.from)));
   r.append(b);box.append(r);
   if(lastMine&&m.id===lastMine.id)box.append(h('div','st',m.pending?'Envoi…':(ST.rcpt&&S.read[c]?.[o]>=m.ts?'Lu':'Distribué')))});
+ S.cnt=S.cnt||{};if(S.cnt[c]&&arr.length>S.cnt[c]){const rs=box.querySelectorAll('.row');rs.length&&rs[rs.length-1].classList.add('nw')}S.cnt[c]=arr.length;
  if(near)box.scrollTop=box.scrollHeight}
 function hold(b,m){let t,x,y;const stop=()=>clearTimeout(t);
  b.addEventListener('pointerdown',e=>{x=e.clientX;y=e.clientY;t=setTimeout(()=>openMenu(b,m),380)});
