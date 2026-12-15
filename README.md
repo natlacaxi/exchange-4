@@ -1,32 +1,42 @@
 # Talco Exchange
 
-Messagerie façon iMessage — Firebase (Auth + Realtime Database), PWA installable, fonctionne hors connexion.
+Messagerie + réseau social — Firebase (Auth + Realtime Database), PWA installable, adaptée à tous les écrans (téléphone, tablette, bureau).
 
-## Page de connexion
-Même kit que les autres sites Talco (carte arrondie, 6 cases, onglets « Se connecter / Créer un compte »).
-
-| Champ | Valeur |
+## Ce que fait le site
+| Onglet | Contenu |
 |---|---|
-| Nom | Talco Exchange |
-| Logo / favicon | `icons/icon-192.png` (icône Messages verte, sans pastille de notification) |
-| Couleur | `#34c759` (clair) · `#30d158` (sombre) |
+| **Messages** | Conversations privées et **groupes** (création, ajout de membres, quitter), photos, réactions, réponses, accusés de lecture, fonds d'écran, hors-ligne |
+| **Communauté** | **Salon général** ouvert à tous en temps réel + **sujets** (5 catégories) avec réponses, « j'aime », suppression, signalement |
+| **Personnes** | Annuaire, recherche par pseudo / e-mail / numéro, profils (bio, abonnés), **suivre** / ne plus suivre, message direct |
 
-- **Connexion** : code à 6 chiffres (l'e-mail est demandé une seule fois par appareil). Si la double authentification est active, un second code à 6 chiffres est demandé.
-- **Création en 3 étapes** : Nom + Prénom → (chargement 1 s) → E-mail + Téléphone → (1 s) → code à 6 chiffres (+ option double authentification 2 × 6 chiffres).
+Mise en page : barre d'onglets en bas sur mobile, rail latéral + 2 colonnes sur grand écran. Orientation libre.
 
-## Mise en route
-1. Firebase › **Authentication** › Méthode de connexion : activer **E-mail/Mot de passe**. Domaines autorisés : ajouter `natlacaxi.github.io`.
-2. Firebase › **Realtime Database** › Règles : coller le contenu de `database.rules.json` puis Publier.
-3. GitHub › Settings › Pages › Source : **GitHub Actions**. Ajouter `unzip-deploy.yml` dans `.github/workflows/`.
-4. Pour chaque mise à jour : déposer le `.zip` à la racine du dépôt → il est dézippé, listé, supprimé, les fichiers sont écrasés et le site redéployé.
+## Structure
+```
+index.html            coquille HTML
+css/                  base · auth · list · chat · sheets · community · shell (responsive)
+js/00-firebase.js     initialise Firebase, charge les modules dans l'ordre
+js/01…11              utilitaires, état, mentions légales, connexion, session, synchro, notifications, liste, conversation, réglages, installation
+js/12-groups.js       groupes        js/13-people.js     personnes & abonnements
+js/14-community.js    salon + sujets  js/15-tabs.js       navigation
+js/18-splash.js · 19-start.js          écran d'ouverture · démarrage
+icons/ · favicon.ico  générés par tools/make_icons.py
+tools/                make_icons.py (icônes) · build.py (cache hors-ligne) · serve.py (test local)
+android/              lanceur Kotlin (optionnel)
+database.rules.json   règles Realtime Database (À RE-PUBLIER)
+```
 
-## Fonctionnement
-- Conversations et messages enregistrés en localStorage (ouverture hors connexion, envoi différé).
-- Photos : compressées, converties en base64 à l'envoi, reconverties à l'arrivée, effacées après 3 jours.
-- Appui long (ou clic droit) sur une bulle : réagir, répondre, copier, supprimer, signaler. Aucun menu Android/Apple natif.
-- Notifications (logo + petit badge monochrome) et son « ding » tant que l'application est ouverte ou en arrière-plan.
+## Mise en ligne
+1. **Firebase › Realtime Database › Règles** : coller `database.rules.json` puis **Publier** (indispensable : nouvelles zones `lounge`, `topics`, `topicPosts`, `follows`, `followers`, groupes `grp_…`).
+2. Authentication : E-mail/Mot de passe actif, domaine `natlacaxi.github.io` autorisé.
+3. `python3 tools/build.py` (met à jour le cache hors-ligne), puis déposer le zip comme d'habitude.
+4. Test local : `python3 tools/serve.py` → http://localhost:8080
+
+## Icônes
+`python3 tools/make_icons.py ton-icone.png` régénère tout. Trois variantes : carré arrondi transparent (onglet/installation), **maskable** avec zone de sécurité (Android ne coupe plus la bulle), apple-touch opaque plein cadre (iOS).
+**Après mise à jour, désinstalle puis réinstalle la PWA** : Android/iOS gardent l'ancienne icône en cache.
 
 ## Limites connues
-- Pas de notification push application fermée (demande Firebase Cloud Messaging + une Cloud Function).
-- La double authentification est vérifiée côté application (pas côté serveur).
-- Conversations privées uniquement (pas encore de groupes).
+- Pas de notification push application fermée (Firebase Cloud Messaging + Cloud Function nécessaires).
+- Double authentification vérifiée côté application.
+- Modération communautaire = signalement (collection `reports`) ; pas de bannissement automatique.

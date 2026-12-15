@@ -1,1 +1,80 @@
-{"name":"Talco Exchange","short_name":"Talco Exchange","description":"Messagerie Talco","start_url":".","scope":".","display":"standalone","orientation":"portrait","background_color":"#000000","theme_color":"#000000","lang":"fr","icons":[{"src":"icons/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},{"src":"icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},{"src":"icons/icon-maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}
+{
+ "id": "./",
+ "name": "Talco Exchange",
+ "short_name": "Talco Exchange",
+ "description": "Messagerie, groupes, communauté et personnes — Talco Exchange.",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "display_override": [
+  "standalone",
+  "minimal-ui"
+ ],
+ "orientation": "any",
+ "background_color": "#000000",
+ "theme_color": "#000000",
+ "lang": "fr",
+ "dir": "ltr",
+ "categories": [
+  "social",
+  "communication"
+ ],
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-maskable-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "icons/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Messages",
+   "url": "./#tab=msg",
+   "icons": [
+    {
+     "src": "icons/icon-96.png",
+     "sizes": "96x96"
+    }
+   ]
+  },
+  {
+   "name": "Communauté",
+   "url": "./#tab=com",
+   "icons": [
+    {
+     "src": "icons/icon-96.png",
+     "sizes": "96x96"
+    }
+   ]
+  },
+  {
+   "name": "Personnes",
+   "url": "./#tab=ppl",
+   "icons": [
+    {
+     "src": "icons/icon-96.png",
+     "sizes": "96x96"
+    }
+   ]
+  }
+ ]
+}

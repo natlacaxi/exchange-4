@@ -3,168 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Talco Exchange</title>
+<title>Talco Exchange — messagerie & communauté</title>
+<meta name="description" content="Messages privés, groupes, communauté et personnes — Talco Exchange.">
 <meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark light">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Talco Exchange"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
-<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
 <script>if(localStorage.getItem('tx:session'))document.documentElement.classList.add('s')</script>
-<style>
-:root{--bg:#f2f2f7;--card:#fff;--ink:#000;--sub:#8e8e93;--fill:#ececf0;--danger:#ff3b30;--brand:#34c759;--brand-ink:#1d1400;--brand-text:color-mix(in srgb,var(--brand) 78%,#000);--shadow:0 0 0 .5px rgba(0,0,0,.06),0 1px 3px rgba(0,0,0,.1);--font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--me:#0a84ff;--meink:#fff;--them:#e9e9eb;--themink:#000;--acc:#0a84ff;--fs:17px;--sep:rgba(60,60,67,.18);--glass:rgba(255,255,255,.72)}
-[data-theme=dark]{--bg:#000;--card:#1c1c1e;--ink:#fff;--sub:#98989f;--fill:#2c2c2e;--danger:#ff453a;--brand-text:var(--brand);--shadow:0 0 0 .5px rgba(255,255,255,.08);--them:#2a2a2e;--themink:#fff;--sep:rgba(84,84,88,.5);--glass:rgba(44,44,46,.72)}
-*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%}
-body{font-family:var(--font);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;font-size:17px;line-height:1.3;overflow:hidden}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
-input,textarea{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
-[hidden]{display:none!important}
-svg{width:22px;height:22px;display:block}
-/* ===== Écran d'ouverture ===== */
-#splash{position:fixed;inset:0;z-index:100;background:#000;display:grid;place-items:center;transition:opacity .6s ease}
-#splash.o{opacity:0;pointer-events:none}
-.sp{display:flex;align-items:center;gap:16px;animation:spin 1s ease-out both;transition:opacity .45s ease}
-.sp img{width:76px;height:76px;border-radius:18px;box-shadow:0 8px 30px rgba(52,199,89,.35)}
-.sp b{color:#fff;font-size:34px;font-weight:700;letter-spacing:-.6px;font-family:var(--font)}
-#splash.f .sp{opacity:0}
-@keyframes spin{from{opacity:0;transform:translateX(-14px) scale(.96)}to{opacity:1;transform:none}}
-@media(max-width:380px){.sp img{width:60px;height:60px}.sp b{font-size:27px}}
-/* ===== Connexion (kit Talco) ===== */
-#auth{position:fixed;inset:0;overflow:auto;padding:calc(18px + var(--sat)) 18px calc(18px + var(--sab));background:var(--bg);z-index:50}
-.s #auth{display:none}
-.auth-wrap{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;max-width:430px;margin:0 auto}
-.auth-card{width:100%;background:var(--card);border-radius:30px;padding:30px 24px 24px;box-shadow:var(--shadow);text-align:center}
-.auth-logo{width:88px;height:88px;border-radius:21px;box-shadow:0 6px 18px rgba(0,0,0,.18);object-fit:cover}
-.auth-card h1{font-size:28px;font-weight:700;letter-spacing:-.5px;margin-top:14px}
-.auth-tag{color:var(--sub);font-size:15px;margin:4px 0 20px}
-.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--fill);border-radius:12px;padding:3px;margin-bottom:18px}
-.seg button{padding:8px;border-radius:9px;font-size:15px;font-weight:600;color:var(--sub);transition:background .15s,color .15s}
-.seg button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.18)}
-.lead{font-size:15px;color:var(--sub);line-height:1.45;margin-bottom:16px}
-.cells{display:flex;gap:8px;justify-content:center}
-.cell{width:100%;max-width:50px;aspect-ratio:.84;text-align:center;font-size:26px;font-weight:600;border-radius:14px;border:1.5px solid transparent;background:var(--fill);caret-color:var(--brand);transition:border-color .15s,background .15s,transform .15s}
-.cell:focus{outline:none;border-color:var(--brand);background:var(--card);transform:translateY(-2px)}
-.shake{animation:shake .35s}
-@keyframes shake{20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
-.msg-err{min-height:22px;font-size:14px;color:var(--danger);margin:10px 0}
-.btn-main{width:100%;background:var(--brand);color:var(--brand-ink);border-radius:14px;padding:14px;font-size:17px;font-weight:600;transition:opacity .15s,transform .1s}
-.btn-main:active{transform:scale(.98)}.btn-main:disabled{opacity:.4;cursor:default}
-.linkbtn{display:block;margin:14px auto 0;color:var(--brand-text);font-weight:600;font-size:15px}
-.fine{margin-top:16px;font-size:12.5px;color:var(--sub);line-height:1.5}
-.fld{display:block;width:100%;background:var(--fill);border:1.5px solid transparent;border-radius:14px;padding:13px 14px;margin-bottom:10px;font-size:17px;transition:border-color .15s,background .15s}
-.fld:focus{outline:none;border-color:var(--brand);background:var(--card)}
-.chk{display:flex;gap:10px;align-items:center;justify-content:center;font-size:15px;color:var(--sub);margin:14px 0 4px}
-.spin{width:18px;height:18px;border:2.5px solid currentColor;border-right-color:transparent;border-radius:50%;animation:rot .7s linear infinite;display:inline-block;vertical-align:-3px}
-@keyframes rot{to{transform:rotate(1turn)}}
-/* ===== App ===== */
-#app{position:fixed;inset:0;display:none}
-.s #app{display:block}
-.pane{position:absolute;top:0;bottom:0;display:flex;flex-direction:column;background:var(--bg);overflow:hidden}
-#list{left:0;width:100%}
-#chat{left:0;width:100%;transform:translateX(100%);transition:transform .32s cubic-bezier(.3,.8,.3,1);z-index:5}
-#chat.open{transform:none}
-.gl{background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);border-radius:999px;box-shadow:var(--shadow);height:44px;min-width:44px;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 16px;font-weight:600}
-.gl.ic{padding:0;color:var(--acc)}
-.top{display:flex;justify-content:space-between;padding:calc(12px + var(--sat)) 20px 0}
-.big{font-size:34px;font-weight:800;letter-spacing:-.6px;padding:18px 20px 8px}
-#rows{flex:1;overflow-y:auto;padding-bottom:110px}
-.crow{display:flex;gap:14px;padding:0 0 0 20px;cursor:pointer;position:relative}
-.crow:active{background:var(--fill)}
-.crow .av{margin-top:12px}
-.cb{flex:1;min-width:0;padding:12px 20px 12px 0;border-bottom:.5px solid var(--sep)}
-.cl{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
-.cn{font-weight:600;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ct{color:var(--sub);font-size:15px;white-space:nowrap;display:flex;align-items:center;gap:4px}
-.ct svg{width:14px;height:14px;opacity:.6}
-.cp{color:var(--sub);font-size:16px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:2px;word-break:break-word}
-.dot{position:absolute;left:5px;top:34px;width:11px;height:11px;border-radius:50%;background:var(--acc)}
-.trash{background:var(--danger);color:#fff;border-radius:99px;padding:4px 12px;font-size:14px;font-weight:600}
-.av{--s:56px;width:var(--s);height:var(--s);border-radius:50%;background:#8a93a6 center/cover;color:#fff;display:grid;place-items:center;font-weight:600;font-size:calc(var(--s)*.42);flex:none}
-.bar{position:absolute;left:0;right:0;bottom:0;padding:10px 16px calc(12px + var(--sab));display:flex;gap:10px}
-.srch{flex:1;justify-content:flex-start;gap:10px;font-weight:400;color:var(--sub)}
-.srch input{flex:1;min-width:0;background:none;border:0;outline:0;font-size:17px;color:var(--ink)}
-.empty{margin:60px 30px;text-align:center;color:var(--sub);font-size:16px}
-#wp,#wpd{position:absolute;inset:0}
-#wpd{background:#000}
-.chead{position:absolute;z-index:3;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;padding:calc(10px + var(--sat)) 14px 0;pointer-events:none}
-.chead>*{pointer-events:auto}
-.back{color:var(--acc)}
-.back b{background:var(--acc);color:#fff;font-size:15px;border-radius:99px;padding:1px 8px}
-.who{display:flex;flex-direction:column;align-items:center;gap:0;margin-top:0}
-.who .av{--s:52px;margin-bottom:-14px;z-index:1;border:2px solid var(--glass)}
-.who span{background:var(--glass);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);border-radius:16px;padding:16px 16px 5px;box-shadow:var(--shadow);font-weight:700;font-size:17px;text-align:center;min-width:110px}
-.who small{display:block;font-weight:400;color:var(--sub);font-size:13px}
-#msgs{position:relative;flex:1;overflow-y:auto;padding:calc(120px + var(--sat)) 14px 10px;display:flex;flex-direction:column;overscroll-behavior:contain}
-.tm{align-self:center;color:var(--sub);font-size:12.5px;font-weight:600;margin:14px 0 8px;text-shadow:0 0 6px var(--bg)}
-.row{display:flex;margin-top:2px;position:relative;max-width:100%}
-.row.me{justify-content:flex-end}
-.row.tl{margin-bottom:6px}
-.bub{--bc:var(--them);position:relative;max-width:min(78%,520px);background:var(--bc);color:var(--themink);font-size:var(--fs);line-height:1.3;padding:8px 14px 9px;border-radius:19px;white-space:pre-wrap;word-break:break-word;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
-.me .bub{--bc:var(--me);color:var(--meink)}
-.me.tl .bub{border-bottom-right-radius:6px}
-.them.tl .bub{border-bottom-left-radius:6px}
-.tl .bub::before{content:"";position:absolute;bottom:0;width:17px;height:22px;background:var(--bc);-webkit-mask:var(--tail) no-repeat 0 0/100% 100%;mask:var(--tail) no-repeat 0 0/100% 100%}
-:root{--tail:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 22'><path d='M0 0H9C9 9 11 17 17 21C12 22 5 21.5 0 18Z'/></svg>")}
-.me.tl .bub::before{right:-7px}
-.them.tl .bub::before{left:-7px;transform:scaleX(-1)}
-.bub.ph{background:none;padding:0;border-radius:18px}.bub.ph::before{display:none}
-.bub.del,.bub .gone{font-style:italic;opacity:.7}
-.bub.del{background:none;border:1px dashed var(--sub);color:var(--sub);padding:6px 12px}.bub.del::before{display:none}
-.pic{display:block;max-width:min(240px,100%);max-height:320px;border-radius:18px;-webkit-user-drag:none;cursor:zoom-in}
-.quote{font-size:14px;opacity:.8;border-left:3px solid currentColor;padding-left:8px;margin-bottom:5px;max-height:38px;overflow:hidden;cursor:pointer}
-.pend .bub{opacity:.6}
-.rx{position:absolute;top:-14px;display:flex;gap:2px;background:var(--card);color:var(--ink);border-radius:99px;padding:2px 7px;font-size:15px;box-shadow:0 0 0 1.5px var(--bg),var(--shadow);z-index:1}
-.me .rx{left:-12px}.them .rx{right:-12px}
-.hasrx{margin-top:16px}
-.st{align-self:flex-end;font-size:12px;font-weight:600;color:var(--sub);margin:0 4px 4px;text-shadow:0 0 6px var(--bg)}
-.foot{position:relative;z-index:3;padding:6px 14px calc(8px + var(--sab))}
-.comp{display:flex;gap:10px;align-items:flex-end}
-.field{flex:1;border-radius:22px;padding:4px 6px 4px 16px;align-items:flex-end;font-weight:400;min-height:44px}
-.field textarea{flex:1;min-width:0;border:0;background:none;outline:0;resize:none;max-height:120px;padding:9px 0;font-size:17px;line-height:1.3}
-.field textarea::placeholder{color:var(--sub)}
-#snd{width:34px;height:34px;margin:3px 0;border-radius:50%;background:var(--me);color:var(--meink);display:grid;place-items:center;flex:none}
-#snd svg{width:20px;height:20px}
-#wv{color:var(--sub);align-self:center;opacity:.7}
-#repbar{margin:0 6px 6px;padding:7px 12px;border-radius:14px;background:var(--glass);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--sub)}
-#repbar span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-#none{position:absolute;inset:0;display:none;place-items:center;color:var(--sub);background:var(--bg);z-index:4}
-.ov{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.35)}
-.menu{position:fixed;z-index:41;width:240px;background:var(--glass);-webkit-backdrop-filter:blur(30px) saturate(1.8);backdrop-filter:blur(30px) saturate(1.8);border-radius:18px;box-shadow:0 10px 40px rgba(0,0,0,.35);overflow:hidden}
-.emo{display:flex;justify-content:space-around;padding:8px 6px;border-bottom:.5px solid var(--sep)}
-.emo button{font-size:22px;border-radius:50%;width:36px;height:36px}.emo .on{background:var(--fill)}
-.menu .it{display:block;width:100%;text-align:left;padding:12px 16px;font-size:17px;border-bottom:.5px solid var(--sep)}.menu .it:last-child{border:0}.menu .red{color:var(--danger)}
-.sheet{position:fixed;inset:0;z-index:20;background:var(--bg);transform:translateY(100%);transition:transform .32s cubic-bezier(.3,.8,.3,1);overflow:auto;padding:0 16px calc(40px + var(--sab))}
-.sheet.on{transform:none}
-.shd{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:calc(12px + var(--sat)) 0 10px;background:var(--bg);z-index:2;font-size:20px}
-.grp{background:var(--card);border-radius:18px;margin:6px 0 22px;padding:2px 16px;box-shadow:var(--shadow)}
-h3.gt{font-size:13px;font-weight:600;color:var(--sub);text-transform:uppercase;letter-spacing:.4px;margin:18px 16px 6px}
-.srow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:.5px solid var(--sep);min-height:48px;flex-wrap:wrap}.srow:last-child{border:0}
-.srow input[type=text]{background:none;border:0;outline:0;text-align:right;color:var(--sub);min-width:0;flex:1}
-.srow input[type=range]{flex:1;min-width:120px;accent-color:var(--acc)}
-.srow .lnk{color:var(--acc);font-weight:600}.srow .red{color:var(--danger);font-weight:600}
-.sw{appearance:none;-webkit-appearance:none;width:51px;height:31px;border-radius:99px;background:var(--fill);position:relative;transition:background .2s;flex:none}
-.sw::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.3);transition:transform .2s}
-.sw:checked{background:#34c759}.sw:checked::after{transform:translateX(20px)}
-.sws{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.swc{width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(128,128,128,.4)}.swc.on{outline:3px solid var(--ink);outline-offset:2px}
-.sws input[type=color]{width:34px;height:34px;border:0;background:none;padding:0}
-.wps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%}
-.wps button{aspect-ratio:.7;border-radius:12px;box-shadow:inset 0 0 0 1px rgba(128,128,128,.4);background-size:cover;font-size:12px;color:#fff;text-shadow:0 1px 3px #000}.wps .on{outline:3px solid var(--acc);outline-offset:2px}
-.big-av{--s:72px;cursor:pointer}
-.mod{position:fixed;z-index:60;inset:0;background:rgba(0,0,0,.45);display:grid;place-items:center;padding:20px}
-.mc{background:var(--card);border-radius:24px;padding:22px;width:100%;max-width:400px;max-height:85vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.4)}
-.mc h2{font-size:20px;margin-bottom:12px}.mc p{font-size:15px;color:var(--sub);line-height:1.5;margin-bottom:10px}
-.mc .btn-main{margin-top:10px}.mc .linkbtn{margin-top:8px}
-#toast{position:fixed;z-index:80;top:calc(12px + var(--sat));left:50%;transform:translate(-50%,-150%);background:var(--glass);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);padding:12px 18px;border-radius:99px;box-shadow:0 6px 24px rgba(0,0,0,.3);font-size:15px;font-weight:600;transition:transform .35s;max-width:90vw;text-align:center}
-#toast.on{transform:translate(-50%,0)}
-.lb{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.92);display:grid;place-items:center}.lb img{max-width:96vw;max-height:92vh;border-radius:8px}
-@media(min-width:820px){#list{width:380px;border-right:.5px solid var(--sep)}#chat{left:380px;width:calc(100% - 380px);transform:none}.back{display:none}.chead{justify-content:center}.chead .gl.ic{position:absolute;right:14px}#none{display:grid}#chat.open #none{display:none}.sheet{max-width:560px;left:50%;right:auto;width:100%;transform:translate(-50%,100%)}.sheet.on{transform:translate(-50%,0)}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/auth.css">
+<link rel="stylesheet" href="css/list.css">
+<link rel="stylesheet" href="css/chat.css">
+<link rel="stylesheet" href="css/sheets.css">
+<link rel="stylesheet" href="css/community.css">
+<link rel="stylesheet" href="css/shell.css">
 </head>
-<body>
+<body data-tab="msg">
 <div id="splash"><div class="sp"><img src="icons/icon-192.png" alt=""><b>Talco Exchange</b></div></div>
 <main id="auth"><div class="auth-wrap"><div class="auth-card">
   <img class="auth-logo" src="icons/icon-192.png" width="88" height="88" alt="Logo Talco Exchange">
@@ -197,258 +56,29 @@ h3.gt{font-size:13px;font-weight:600;color:var(--sub);text-transform:uppercase;l
    <div class="gl field"><textarea id="inp" rows="1" placeholder="Message"></textarea><span id="wv"></span><button id="snd" hidden aria-label="Envoyer"></button></div></div></div>
   <input type="file" id="file" accept="image/*" hidden>
  </section>
+ <section class="pane" id="comm">
+  <div class="top"><button class="gl ic" id="gear2" aria-label="Réglages"></button><button class="gl ic" id="cnew" aria-label="Nouveau sujet"></button></div>
+  <h1 class="big">Communauté</h1><div id="cbody"></div>
+ </section>
+ <section class="pane" id="ppl">
+  <div class="top"><span></span><button class="gl ic" id="gear3" aria-label="Réglages"></button></div>
+  <h1 class="big">Personnes</h1>
+  <label class="gl srch pq"><span id="psi"></span><input id="pq" placeholder="Pseudo, e-mail ou numéro" autocomplete="off"></label>
+  <div class="seg pseg"><button aria-selected="true" data-p="dir">Annuaire</button><button aria-selected="false" data-p="fol">Abonnements</button></div>
+  <div id="prows"></div>
+ </section>
+ <section class="pane" id="cdet">
+  <div id="cnone">Ouvre le salon ou un sujet</div>
+  <div class="cbar"><button class="gl ic" id="cback" aria-label="Retour"></button><div class="ctt" id="ctt"></div></div>
+  <div id="cmsgs"></div>
+  <div class="foot"><div class="comp"><div class="gl field"><textarea id="cinp" rows="1" placeholder="Écrire…"></textarea><button id="csnd" aria-label="Envoyer" hidden></button></div></div></div>
+ </section>
+ <nav id="tabs" aria-label="Navigation"></nav>
  <div class="sheet" id="sheet"></div>
 </div>
 <div id="toast"></div>
 
-<script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import {getAnalytics,isSupported} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-analytics.js";
-import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged,deleteUser} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import {getDatabase,ref,get,set,update,push,remove,onValue,onChildAdded,onChildChanged,query,limitToLast} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
-
-const app=initializeApp({apiKey:"AIzaSyA5BcWPdspitp2RE1-4VufxGiZ7hpuyETE",authDomain:"talco-exchange-1f47a.firebaseapp.com",databaseURL:"https://talco-exchange-1f47a-default-rtdb.europe-west1.firebasedatabase.app",projectId:"talco-exchange-1f47a",storageBucket:"talco-exchange-1f47a.firebasestorage.app",messagingSenderId:"90316775355",appId:"1:90316775355:web:b7105dfe020541de1f2e9e",measurementId:"G-MPN2L0EVQK"});
-isSupported().then(y=>y&&getAnalytics(app)).catch(()=>{});
-const auth=getAuth(app),db=getDatabase(app);
-
-/* ===== Utilitaires ===== */
-const $=s=>document.querySelector(s),h=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
-const L=(k,d)=>{try{return JSON.parse(localStorage.getItem('tx:'+k))??d}catch{return d}},W=(k,v)=>{try{localStorage.setItem('tx:'+k,JSON.stringify(v));return true}catch{return false}};
-const IC={back:'<path d="M15 5l-7 7 7 7"/>',chev:'<path d="M9 5l7 7-7 7"/>',video:'<rect x="2" y="6" width="13" height="12" rx="3"/><path d="M15 10l6-3v10l-6-3"/>',plus:'<path d="M12 5v14M5 12h14"/>',up:'<path d="M12 19V5M5 12l7-7 7 7"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',mic:'<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/>',compose:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>',lines:'<path d="M4 7h16M7 12h10M10 17h4"/>',wave:'<path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>'};
-const ic=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${IC[n]}</svg>`;
-const P=n=>String(n).padStart(2,'0'),hm=d=>P(d.getHours())+':'+P(d.getMinutes()),same=(a,b)=>a.toDateString()===b.toDateString();
-const fmtT=t=>{const d=new Date(t);return(same(d,new Date())?'Aujourd’hui':d.toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'}))+' à '+hm(d)};
-const fmtL=t=>{const d=new Date(t),n=new Date();if(same(d,n))return hm(d);return(n-d)/864e5<7?d.toLocaleDateString('fr-FR',{weekday:'long'}):d.toLocaleDateString('fr-FR')};
-const sha=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('');
-const lum=c=>{const n=parseInt(c.slice(1),16);const[r,g,b]=[n>>16&255,n>>8&255,n&255].map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*r+.7152*g+.0722*b};
-const ek=e=>e.trim().toLowerCase().replace(/\./g,','),pk=p=>p.trim().toLowerCase().replace(/[.#$\[\]\/]/g,'_'),pn=p=>p.replace(/[^\d+]/g,'');
-let tt;const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),3200)};
-const shrink=(f,max,q)=>new Promise((ok,ko)=>{const i=new Image(),u=URL.createObjectURL(f);i.onload=()=>{const k=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',q))};i.onerror=ko;i.src=u});
-const urls={};const b64url=(id,d)=>urls[id]||(urls[id]=(()=>{const[m,b]=d.split(','),s=atob(b),a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return URL.createObjectURL(new Blob([a],{type:m.match(/:(.*?);/)[1]}))})());
-const pick=cb=>{const f=$('#file');f.onchange=async()=>{const x=f.files[0];f.value='';if(x)try{await cb(x)}catch{toast('Image illisible.')}};f.click()};
-
-/* ===== État & réglages ===== */
-const DEF={theme:'dark',bubble:'#0a84ff',acc:'#0a84ff',wp:'night',dim:.25,fs:17,ding:true,notif:false,prev:true,rcpt:true};
-const WPS={night:'linear-gradient(160deg,#0a2a6b,#0b5bd3 55%,#071a45)',sunset:'linear-gradient(160deg,#ff9a5a,#d6407a 60%,#3b1d6b)',aurora:'linear-gradient(160deg,#0b3d3a,#1fa37a 55%,#123a6b)',forêt:'linear-gradient(160deg,#0e2a1a,#2f7d4a)',rose:'linear-gradient(160deg,#ffd1dc,#c9a7ff)',noir:'#000',gris:'#1c1c1e',clair:'#f2f2f7'};
-const COLS=['#0a84ff','#34c759','#bf5af2','#ff375f','#ff9f0a','#ff453a','#30b0c7','#8e8e93'];
-let ST={...DEF,...L('set',{})};
-const S={me:null,msgs:L('msgs',{}),chats:L('chats',{}),pubs:L('pubs',{}),lr:L('lr',{}),hc:L('hc',{}),hid:L('hid',{}),read:{},watch:{},cur:null,rep:null,edit:false};
-const T0=Date.now();let PEND=false,TF=null,DP=null;
-function applyST(){const d=document.documentElement,t=ST.theme==='auto'?(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'):ST.theme;d.dataset.theme=t;const s=d.style;
- s.setProperty('--me',ST.bubble);s.setProperty('--meink',lum(ST.bubble)>.45?'#000':'#fff');s.setProperty('--acc',ST.acc);s.setProperty('--fs',ST.fs+'px');
- const b=t==='dark'?'#30d158':'#34c759';s.setProperty('--brand',b);s.setProperty('--brand-ink',lum(b)>.4?'#1d1400':'#fff');
- $('#wp').style.background=ST.wp==='img'?`url(${L('wpimg','')}) center/cover`:WPS[ST.wp]||WPS.night;$('#wpd').style.opacity=ST.dim;document.querySelector('meta[name=theme-color]').content=t==='dark'?'#000000':'#f2f2f7'}
-const save=()=>{W('set',ST);applyST();drawSoon()};
-let ptm;const persist=()=>{clearTimeout(ptm);ptm=setTimeout(()=>{W('chats',S.chats);W('pubs',S.pubs);W('hc',S.hc);W('hid',S.hid);let ok=W('msgs',S.msgs);if(!ok){const all=Object.values(S.msgs).flatMap(o=>Object.values(o)).filter(m=>m.img).sort((a,b)=>a.ts-b.ts);for(const m of all){delete m.img;m.gone=1;if(W('msgs',S.msgs))break}}},400)};
-
-/* ===== Icônes & légal ===== */
-$('#gear').innerHTML=ic('lines');$('#si').innerHTML=ic('search');$('#mi').innerHTML=ic('mic');$('#new').innerHTML=ic('compose');$('#back').innerHTML=ic('back')+'<b id="bc" hidden></b>';$('#vid').innerHTML=ic('video');$('#plus').innerHTML=ic('plus');$('#wv').innerHTML=ic('wave');$('#snd').innerHTML=ic('up');
-const LG={regles:['Règles d’utilisation','Talco Exchange est une messagerie privée du groupe Talco. En l’utilisant, tu t’engages à rester respectueux : pas de harcèlement, de menaces, de contenus illégaux, violents ou choquants, ni d’usurpation d’identité.\nTu es responsable des messages et photos que tu envoies. Un message peut être signalé à TalcoAdministration, qui peut suspendre un compte en cas d’abus.\nNe partage jamais ton code à 6 chiffres.'],donnees:['Données','Compte : nom, prénom, pseudo, e-mail et téléphone sont stockés dans Firebase (Google, Europe-West1). L’e-mail et le téléphone ne sont visibles par personne d’autre ; seul le pseudo, le prénom, le nom et la photo de profil sont visibles des autres utilisateurs.\nMessages : conservés sur les serveurs Firebase tant que tu ne les supprimes pas. Les photos sont automatiquement effacées après 3 jours.\nSur ton appareil : conversations, réglages et fond d’écran sont enregistrés dans le stockage local pour fonctionner hors connexion. Tu peux tout effacer en te déconnectant.\nTu peux supprimer ton compte et tes données depuis les réglages.'],confid:['Confidentialité','Tes messages ne sont lus par personne chez Talco et ne servent à aucune publicité. Des statistiques d’usage anonymes (Firebase Analytics) peuvent être collectées pour améliorer l’application.\nLes notifications n’affichent l’aperçu du message que si tu l’autorises dans les réglages.\nUne question, une demande de suppression ou un signalement : talcoitn@gmail.com — TalcoAdministration, Groupe Talco.']};
-function modal(title,body,btns){const m=h('div','mod'),c=h('div','mc');c.append(h('h2','',title));(Array.isArray(body)?body:[body]).forEach(b=>c.append(typeof b==='string'?h('p','',b):b));(btns||[]).forEach(([l,f,main])=>{const b=h('button',main?'btn-main':'linkbtn',l);b.onclick=()=>{f&&f(m)};c.append(b)});const x=h('button','linkbtn','Fermer');x.onclick=()=>m.remove();c.append(x);m.onclick=e=>{if(e.target===m)m.remove()};m.append(c);document.body.append(m);return m}
-const legal=k=>modal(LG[k][0],LG[k][1].split('\n'));
-['regles','donnees','confid'].forEach((k,i)=>$('#lg'+(i+1)).onclick=e=>{e.preventDefault();legal(k)});
-
-/* ===== Connexion / création ===== */
-let step='login',busy=false;const C={};
-const err=t=>{$('#err').textContent=t||''},shakeIt=el=>{el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')};
-function mk(box){const cs=[];for(let i=0;i<6;i++){const e=h('input','cell');e.inputMode='numeric';e.maxLength=1;e.autocomplete='off';e.setAttribute('aria-label',(i+1)+'/6');box.append(e);cs.push(e)}
- cs.forEach((c,i)=>{c.oninput=()=>{c.value=c.value.replace(/\D/g,'').slice(-1);if(c.value&&i<5)cs[i+1].focus();err();refresh()};
-  c.onkeydown=e=>{if(e.key==='Backspace'&&!c.value&&i>0){cs[i-1].value='';cs[i-1].focus();refresh()}else if(e.key==='ArrowLeft'&&i>0)cs[i-1].focus();else if(e.key==='ArrowRight'&&i<5)cs[i+1].focus();else if(e.key==='Enter')go()};
-  c.onpaste=e=>{const d=(e.clipboardData.getData('text')||'').replace(/\D/g,'').slice(0,6);if(!d)return;e.preventDefault();[...d].forEach((x,k)=>cs[k].value=x);cs[Math.min(d.length,5)].focus();refresh()}});return cs}
-C[0]=mk($('#c0'));C[1]=mk($('#c1'));C[2]=mk($('#c2'));
-const val=cs=>cs.map(c=>c.value).join(''),clr=cs=>cs.forEach(c=>c.value=''),mailOk=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
-let remembered=L('last','');
-function ready(){if(busy)return false;const v=x=>$(x).value.trim();
- if(step==='login')return(remembered||mailOk(v('#em')))&&val(C[0]).length===6;if(step==='tfa')return val(C[0]).length===6;
- if(step===1)return v('#fn')&&v('#ln');if(step===2)return mailOk(v('#em2'))&&pn(v('#ph')).replace('+','').length>=8;
- return val(C[1]).length===6&&(!$('#tf').checked||val(C[2]).length===6)}
-function refresh(){$('#authBtn').disabled=!ready()}
-const TXT={login:['Entre ton code à 6 chiffres pour retrouver tes messages.','Se connecter','Sur cet appareil, la connexion est mémorisée.'],tfa:['Double authentification : entre ton second code à 6 chiffres.','Valider',''],1:['Étape 1 sur 3 — Qui es-tu ?','Continuer',''],2:['Étape 2 sur 3 — Comment te joindre ?','Continuer','Ton e-mail et ton téléphone restent privés.'],3:['Étape 3 sur 3 — Choisis un code à 6 chiffres. Ce sera ta seule clé d’accès, note-le bien.','Créer mon compte','Si quelqu’un connaît ton code, il peut lire tes messages.']};
-function setStep(s){step=s;const lg=s==='login'||s==='tfa',n=lg?0:s;['s0','s1','s2','s3'].forEach((id,i)=>$('#'+id).hidden=i!==n);
- $('#tLogin').setAttribute('aria-selected',lg);$('#tCreate').setAttribute('aria-selected',!lg);
- $('#lead').textContent=TXT[s][0];$('#authBtn').textContent=TXT[s][1];$('#fine').textContent=TXT[s][2];
- $('#em').hidden=s!=='login'||!!remembered;$('#other').hidden=!(s==='login'&&remembered);$('#bk').hidden=!(s===2||s===3||s==='tfa');
- C[0].forEach(c=>c.type='password');C[1].forEach(c=>c.type='text');C[2].forEach(c=>c.type='text');
- if(s!=='tfa'||true){clr(C[0])}err();refresh();
- const f=s==='login'?(remembered?C[0][0]:$('#em')):s==='tfa'?C[0][0]:s===1?$('#fn'):s===2?$('#em2'):C[1][0];f&&f.focus()}
-$('#tLogin').onclick=()=>setStep('login');$('#tCreate').onclick=()=>setStep(1);
-$('#other').onclick=()=>{remembered='';setStep('login')};
-$('#bk').onclick=async()=>{if(step==='tfa'){PEND=false;await signOut(auth);setStep('login')}else setStep(step-1)};
-$('#gen').onclick=()=>{const n=String(crypto.getRandomValues(new Uint32Array(1))[0]%1e6).padStart(6,'0');[...n].forEach((x,k)=>C[1][k].value=x);refresh()};
-$('#tf').onchange=()=>{$('#c2').hidden=!$('#tf').checked;refresh()};
-['#em','#fn','#ln','#em2','#ph'].forEach(s=>{$(s).oninput=()=>{err();refresh()};$(s).onkeydown=e=>{if(e.key==='Enter'&&ready())go()}});
-const wait1=async()=>{const b=$('#authBtn');b.innerHTML='<span class="spin"></span>';b.disabled=true;await new Promise(r=>setTimeout(r,1000))};
-const AE={'auth/invalid-credential':'E-mail ou code incorrect.','auth/wrong-password':'Code incorrect.','auth/user-not-found':'Aucun compte avec cet e-mail.','auth/too-many-requests':'Trop d’essais. Réessaie dans quelques minutes.','auth/email-already-in-use':'Un compte existe déjà avec cet e-mail.','auth/network-request-failed':'Pas de connexion internet.','auth/invalid-email':'E-mail invalide.'};
-async function go(){if(!ready())return;err();if(!navigator.onLine){err('Pas de connexion internet.');return}busy=true;const b=$('#authBtn');
- try{
-  if(step==='login'){const email=remembered||$('#em').value.trim().toLowerCase();PEND=true;
-   const u=(await signInWithEmailAndPassword(auth,email,val(C[0]))).user;remembered=email;W('last',email);
-   const t=(await get(ref(db,`users/${u.uid}/priv/tfa`))).val();if(t){TF={uid:u.uid,t};busy=false;setStep('tfa');return}
-   PEND=false;busy=false;enter(u)}
-  else if(step==='tfa'){if(await sha(TF.uid+val(C[0]))===TF.t){PEND=false;busy=false;enter(auth.currentUser)}else{TF.n=(TF.n||0)+1;if(TF.n>=5){PEND=false;await signOut(auth);busy=false;setStep('login');err('Trop d’essais.');return}throw{code:'tf'}}}
-  else if(step===1){await wait1();busy=false;setStep(2)}
-  else if(step===2){await wait1();busy=false;setStep(3)}
-  else{await create()}
- }catch(e){busy=false;PEND=false;console.warn(e);err(e.code==='tf'?'Second code incorrect.':e.code==='x'?e.message:AE[e.code]||'Connexion impossible.');shakeIt(step==='login'||step==='tfa'?$('#c0'):$('#c1'));b.textContent=TXT[step][1];refresh()}
- finally{if(!busy)refresh()}}
-$('#authBtn').onclick=go;
-async function create(){const fn=$('#fn').value.trim(),ln=$('#ln').value.trim(),email=$('#em2').value.trim().toLowerCase(),phone=pn($('#ph').value),code=val(C[1]);
- PEND=true;const u=(await createUserWithEmailAndPassword(auth,email,code)).user;
- try{if((await get(ref(db,`index/phone/${phone}`))).exists())throw{code:'x',message:'Ce numéro est déjà utilisé.'};
-  let pseudo=fn.slice(0,20),k=pk(pseudo);for(let i=0;i<5&&(await get(ref(db,`index/pseudo/${k}`))).exists();i++){pseudo=fn.slice(0,16)+Math.floor(100+Math.random()*900);k=pk(pseudo)}
-  const up={[`users/${u.uid}/pub`]:{pseudo,first:fn,last:ln},[`users/${u.uid}/priv`]:{email,phone,at:Date.now()},[`index/email/${ek(email)}`]:u.uid,[`index/phone/${phone}`]:u.uid,[`index/pseudo/${k}`]:u.uid};
-  if($('#tf').checked)up[`users/${u.uid}/priv/tfa`]=await sha(u.uid+val(C[2]));
-  await update(ref(db),up)}catch(e){await deleteUser(u).catch(()=>{});throw e}
- remembered=email;W('last',email);PEND=false;busy=false;enter(u)}
-
-/* ===== Entrée dans l'app ===== */
-function showAuth(){document.documentElement.classList.remove('s');remembered=L('last','');setStep('login')}
-async function enter(u){S.me=u.uid;W('session',{uid:u.uid});document.documentElement.classList.add('s');applyST();bootApp();
- try{const[p,q]=await Promise.all([get(ref(db,`users/${u.uid}/pub`)),get(ref(db,`users/${u.uid}/priv/tfa`))]);if(p.exists()){S.pubs[u.uid]={...p.val(),_t:Date.now()};S.tfa=!!q.val();persist()}}catch{}
- startSync();drawSoon()}
-function wipe(){Object.keys(localStorage).filter(k=>k.startsWith('tx:')&&!['tx:last','tx:set','tx:wpimg'].includes(k)).forEach(k=>localStorage.removeItem(k))}
-async function logout(){try{await signOut(auth)}catch{}wipe();location.reload()}
-let booted=false;
-function bootApp(){if(booted)return;booted=true;S.me=S.me||L('session',{}).uid;purge();setInterval(purge,36e5);
- Object.entries(S.msgs).forEach(([c,o])=>Object.values(o).forEach(m=>{if(m.pending&&navigator.onLine&&S.chats[c])flush(c,m.id)}));drawSoon();const hs=location.hash.slice(1);if(hs&&S.chats[hs])openChat(hs)}
-function purge(){const n=Date.now();Object.values(S.msgs).forEach(o=>Object.values(o).forEach(m=>{if(m.img&&m.exp<n){delete m.img;m.gone=1}}));persist()}
-
-/* ===== Synchronisation ===== */
-function startSync(){onValue(ref(db,`userChats/${S.me}`),s=>{s.forEach(c=>{S.chats[c.key]={...S.chats[c.key],with:c.val().with,ok:1};watch(c.key)});persist();drawSoon()},()=>{})}
-async function loadPub(uid){const p=S.pubs[uid];if(p&&Date.now()-(p._t||0)<36e5)return;try{const s=await get(ref(db,`users/${uid}/pub`));if(s.exists()){S.pubs[uid]={...s.val(),_t:Date.now()};persist();drawSoon()}}catch{}}
-function watch(cid){if(S.watch[cid])return;S.watch[cid]=1;const o=S.chats[cid].with;loadPub(o);const q=query(ref(db,'messages/'+cid),limitToLast(150));
- onChildAdded(q,s=>upd(cid,s.key,s.val(),true),()=>{S.watch[cid]=0});onChildChanged(q,s=>upd(cid,s.key,s.val(),false),()=>{});
- onValue(ref(db,`chats/${cid}/read`),s=>{S.read[cid]=s.val()||{};drawSoon()},()=>{})}
-function upd(cid,id,m,added){const M=S.msgs[cid]||(S.msgs[cid]={}),had=M[id];
- if(m.img&&m.exp<Date.now()){remove(ref(db,`messages/${cid}/${id}/img`)).catch(()=>{});delete m.img;m.gone=1}
- else if(!m.img&&m.exp&&!m.del)m.gone=1;
- M[id]={...m,id,pending:had&&had.pending};if(!M[id].pending)delete M[id].pending;
- if(added&&!had&&m.from!==S.me&&m.ts>T0)incoming(cid,m);
- persist();drawSoon()}
-async function ensure(cid,o){const up={[`chats/${cid}/members/${S.me}`]:true,[`chats/${cid}/members/${o}`]:true,[`userChats/${S.me}/${cid}`]:{with:o},[`userChats/${o}/${cid}`]:{with:S.me}};await update(ref(db),up);S.chats[cid].ok=1;watch(cid)}
-async function flush(cid,id){const m=S.msgs[cid]?.[id];if(!m)return;try{if(!S.chats[cid].ok)await ensure(cid,S.chats[cid].with);const{pending,id:_i,gone,...d}=m;await set(ref(db,`messages/${cid}/${id}`),d);if(S.msgs[cid][id]){delete S.msgs[cid][id].pending;persist();drawSoon()}}catch(e){console.warn(e);toast('Message non envoyé.')}}
-async function send(o){const cid=S.cur;if(!cid)return;const id=push(ref(db,'messages/'+cid)).key,m={from:S.me,ts:Date.now()};
- if(o.text)m.text=o.text;if(o.img){m.img=o.img;m.exp=m.ts+3*864e5}if(S.rep){m.rep={id:S.rep.id,t:S.rep.t,f:S.rep.f};S.rep=null;$('#repbar').hidden=true}
- (S.msgs[cid]||(S.msgs[cid]={}))[id]={...m,id,pending:1};S.fresh=1;drawSoon();persist();flush(cid,id)}
-function markRead(){const c=S.cur;if(!c||document.hidden)return;S.lr[c]=Date.now();W('lr',S.lr);if(ST.rcpt&&S.chats[c]?.ok)set(ref(db,`chats/${c}/read/${S.me}`),S.lr[c]).catch(()=>{})}
-document.addEventListener('visibilitychange',()=>{markRead();drawSoon()});
-
-/* ===== Notifications ===== */
-function ding(){if(!ST.ding)return;try{const a=new(window.AudioContext||window.webkitAudioContext)();[[880,0],[1318.5,.1]].forEach(([f,t])=>{const o=a.createOscillator(),g=a.createGain(),x=a.currentTime+t;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,x);g.gain.linearRampToValueAtTime(.35,x+.01);g.gain.exponentialRampToValueAtTime(.001,x+.9);o.connect(g).connect(a.destination);o.start(x);o.stop(x+1)})}catch{}}
-async function incoming(cid,m){const open=S.cur===cid&&!document.hidden;if(open){markRead();return}ding();const n=name(S.chats[cid].with);
- if(!document.hidden){toast(n+' : '+(ST.prev?(m.text||'📷 Photo'):'Nouveau message'));return}
- if(ST.notif&&window.Notification&&Notification.permission==='granted'){try{const r=await navigator.serviceWorker.ready;r.showNotification(n,{body:ST.prev?(m.text||'📷 Photo'):'Nouveau message',icon:'icons/icon-192.png',badge:'icons/badge-96.png',tag:cid,data:{cid},silent:true})}catch{}}}
-navigator.serviceWorker?.addEventListener('message',e=>{if(e.data?.cid&&S.chats[e.data.cid])openChat(e.data.cid)});
-
-/* ===== Liste ===== */
-const name=u=>S.pubs[u]?.pseudo||'Utilisateur';
-function avatar(u,s){const p=S.pubs[u]||{},a=h('div','av');if(s)a.style.setProperty('--s',s+'px');if(p.av)a.style.backgroundImage=`url(${p.av})`;else{a.textContent=(p.pseudo||'?')[0].toUpperCase();const hue=[...(u||'x')].reduce((x,c)=>x+c.charCodeAt(0),0)%360;a.style.background=`linear-gradient(hsl(${hue} 45% 62%),hsl(${hue} 40% 44%))`}return a}
-const msgsOf=c=>Object.values(S.msgs[c]||{}).filter(m=>!S.hid[m.id]).sort((a,b)=>a.ts-b.ts);
-const unread=c=>msgsOf(c).filter(m=>m.from!==S.me&&!m.del&&m.ts>(S.lr[c]||0)).length;
-const prevT=m=>m.del?'Message supprimé':m.img||m.gone&&!m.text?'Pièce jointe : 1 photo':m.text||'';
-let dq;const drawSoon=()=>{cancelAnimationFrame(dq);dq=requestAnimationFrame(()=>{renderList();if(S.cur)renderChat()})};
-function renderList(){if(!S.me)return;const q=$('#q').value.trim().toLowerCase(),box=$('#rows');box.textContent='';
- const rows=Object.keys(S.chats).map(c=>({c,l:msgsOf(c).pop()})).filter(x=>x.l&&x.l.ts>(S.hc[x.c]||0)).filter(x=>!q||name(S.chats[x.c].with).toLowerCase().includes(q)||prevT(x.l).toLowerCase().includes(q)).sort((a,b)=>b.l.ts-a.l.ts);
- rows.forEach(({c,l})=>{const o=S.chats[c].with,r=h('div','crow');r.onclick=()=>openChat(c);const u=unread(c);if(u)r.append(h('i','dot'));r.append(avatar(o));
-  const b=h('div','cb'),t=h('div','cl');t.append(h('div','cn',name(o)));const ct=h('div','ct');
-  if(S.edit){const d=h('button','trash','Supprimer');d.onclick=e=>{e.stopPropagation();S.hc[c]=l.ts;persist();drawSoon()};ct.append(d)}else{ct.append(document.createTextNode(fmtL(l.ts)));ct.insertAdjacentHTML('beforeend',ic('chev'))}
-  t.append(ct);b.append(t,h('div','cp',prevT(l)));r.append(b);box.append(r)});
- if(!rows.length)box.append(h('div','empty',q?'Aucun résultat.':'Aucune conversation. Touche ✎ pour écrire à quelqu’un avec son e-mail, son numéro ou son @pseudo.'));
- const tot=Object.keys(S.chats).filter(c=>c!==S.cur).reduce((n,c)=>n+unread(c),0),bc=$('#bc');if(bc){bc.hidden=!tot;bc.textContent=tot}}
-
-/* ===== Conversation ===== */
-function openChat(c){S.cur=c;S.fresh=1;S.rep=null;$('#repbar').hidden=true;$('#chat').classList.add('open');history.replaceState(null,'','#'+c);const o=S.chats[c].with;loadPub(o);renderChat();markRead();renderList()}
-$('#back').onclick=()=>{S.cur=null;$('#chat').classList.remove('open');history.replaceState(null,'',location.pathname);renderList()};
-$('#vid').onclick=()=>toast('Appels vidéo bientôt disponibles.');
-$('#who').onclick=()=>{const o=S.chats[S.cur]?.with,p=S.pubs[o]||{};modal(p.pseudo||'Contact',[`${p.first||''} ${p.last||''}`.trim()])};
-function renderChat(){const c=S.cur;if(!c)return;const o=S.chats[c].with,p=S.pubs[o]||{};
- $('#who').textContent='';$('#who').append(avatar(o,52));const sp=h('span','',name(o));sp.append(h('small','',p.first?`${p.first} ${p.last||''}`:'Talco Exchange'));$('#who').append(sp);
- const arr=msgsOf(c),box=$('#msgs'),near=S.fresh||box.scrollHeight-box.scrollTop-box.clientHeight<140;S.fresh=0;box.textContent='';
- const lastMine=[...arr].reverse().find(m=>m.from===S.me&&!m.del);let prev=0;
- arr.forEach((m,i)=>{if(m.ts-prev>36e5)box.append(h('div','tm',fmtT(m.ts)));prev=m.ts;
-  const mine=m.from===S.me,nx=arr[i+1],tail=!nx||nx.from!==m.from||nx.ts-m.ts>18e4,rx=[...new Set(Object.values(m.rx||{}))];
-  const r=h('div','row '+(mine?'me':'them')+(tail?' tl':'')+(m.pending?' pend':'')+(rx.length?' hasrx':'')),b=h('div','bub');b.dataset.id=m.id;
-  if(m.del){b.classList.add('del');b.textContent='Message supprimé'}else{
-   if(m.rep){const q=h('div','quote',m.rep.t);q.onclick=e=>{e.stopPropagation();const t=box.querySelector(`[data-id="${m.rep.id}"]`);t&&t.scrollIntoView({block:'center',behavior:'smooth'})};b.append(q)}
-   if(m.img){b.classList.add('ph');const im=new Image();im.src=b64url(m.id,m.img);im.className='pic';im.draggable=false;im.alt='Photo';im.onclick=e=>{e.stopPropagation();const l=h('div','lb');l.append(Object.assign(new Image(),{src:im.src}));l.onclick=()=>l.remove();document.body.append(l)};b.append(im)}
-   else if(m.gone&&!m.text)b.append(h('span','gone','Photo expirée'));
-   if(m.text)b.append(document.createTextNode(m.text));
-   if(rx.length){const x=h('div','rx',rx.join(''));if(Object.keys(m.rx).length>1)x.textContent+=' '+Object.keys(m.rx).length;b.append(x)}
-   hold(b,m)}
-  r.append(b);box.append(r);
-  if(lastMine&&m.id===lastMine.id)box.append(h('div','st',m.pending?'Envoi…':(ST.rcpt&&S.read[c]?.[o]>=m.ts?'Lu':'Distribué')))});
- if(near)box.scrollTop=box.scrollHeight}
-function hold(b,m){let t,x,y;const stop=()=>clearTimeout(t);
- b.addEventListener('pointerdown',e=>{x=e.clientX;y=e.clientY;t=setTimeout(()=>openMenu(b,m),380)});
- b.addEventListener('pointermove',e=>{if(Math.abs(e.clientX-x)+Math.abs(e.clientY-y)>10)stop()});['pointerup','pointercancel','pointerleave'].forEach(k=>b.addEventListener(k,stop));
- b.addEventListener('contextmenu',e=>{e.preventDefault();openMenu(b,m)});b.addEventListener('dragstart',e=>e.preventDefault())}
-function openMenu(b,m){if(S.menu)return;S.menu=1;navigator.vibrate?.(8);const ov=h('div','ov'),mn=h('div','menu'),c=S.cur,mine=m.from===S.me,close=()=>{ov.remove();mn.remove();S.menu=0};ov.onclick=close;
- const em=h('div','emo');['❤️','👍','👎','😂','‼️','❓'].forEach(e=>{const s=h('button',m.rx?.[S.me]===e?'on':'',e);s.onclick=()=>{close();react(c,m,e)};em.append(s)});mn.append(em);
- const it=(l,f,red)=>{const a=h('button','it'+(red?' red':''),l);a.onclick=()=>{close();f()};mn.append(a)};
- it('Répondre',()=>{S.rep={id:m.id,t:(m.text||'📷 Photo').slice(0,70),f:m.from};const r=$('#repbar');r.hidden=false;r.textContent='';r.append(h('span','','Réponse à '+(mine?'toi':name(m.from))+' : '+S.rep.t));const x=h('button','','✕');x.onclick=()=>{S.rep=null;r.hidden=true};r.append(x);$('#inp').focus()});
- if(m.text)it('Copier',()=>navigator.clipboard?.writeText(m.text).then(()=>toast('Copié')));
- it(mine?'Supprimer':'Supprimer pour moi',()=>mine?del(c,m):(S.hid[m.id]=1,persist(),drawSoon()),1);
- if(!mine)it('Signaler',()=>report(c,m),1);
- document.body.append(ov,mn);const r=b.getBoundingClientRect(),w=240,hh=mn.offsetHeight;mn.style.left=Math.max(10,Math.min(innerWidth-w-10,mine?r.right-w:r.left))+'px';mn.style.top=Math.max(10,Math.min(innerHeight-hh-10,r.bottom+8))+'px'}
-function react(c,m,e){const M=S.msgs[c][m.id];M.rx=M.rx||{};const k=`messages/${c}/${m.id}/rx/${S.me}`;if(M.rx[S.me]===e){delete M.rx[S.me];set(ref(db,k),null)}else{M.rx[S.me]=e;set(ref(db,k),e)}persist();drawSoon()}
-async function del(c,m){if(!confirm('Supprimer ce message pour tout le monde ?'))return;try{await update(ref(db,`messages/${c}/${m.id}`),{del:true,text:null,img:null,rep:null,rx:null})}catch{toast('Suppression impossible.')}}
-async function report(c,m){try{await push(ref(db,'reports'),{cid:c,mid:m.id,by:S.me,from:m.from,t:(m.text||'[photo]').slice(0,300),ts:Date.now()});toast('Message signalé à TalcoAdministration.')}catch{toast('Signalement impossible.')}}
-/* composer */
-const inp=$('#inp');const sync=()=>{inp.style.height='auto';inp.style.height=Math.min(inp.scrollHeight,120)+'px';const e=!inp.value.trim();$('#snd').hidden=e;$('#wv').hidden=!e};
-const go1=()=>{const t=inp.value.trim();if(!t)return;inp.value='';sync();send({text:t.slice(0,3000)})};
-inp.oninput=sync;inp.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&matchMedia('(hover:hover)').matches){e.preventDefault();go1()}};$('#snd').onclick=go1;
-$('#plus').onclick=()=>pick(async f=>{let d=await shrink(f,1280,.72);if(d.length>14e5)d=await shrink(f,900,.55);send({img:d})});
-/* nouveau message */
-$('#new').onclick=()=>{const i=h('input','fld');i.placeholder='E-mail, numéro ou @pseudo';i.autocomplete='off';const e=h('div','msg-err');
- modal('Nouveau message',[i,e],[['Écrire',async m=>{const v=i.value.trim();if(!v)return;let t,k;if(v[0]==='@'){t='pseudo';k=pk(v.slice(1))}else if(v.includes('@')){t='email';k=ek(v)}else{t='phone';k=pn(v)}
-  try{const u=(await get(ref(db,`index/${t}/${k}`))).val();if(!u){e.textContent='Aucun utilisateur trouvé.';return}if(u===S.me){e.textContent='C’est toi !';return}
-   const c=[S.me,u].sort().join('_');S.chats[c]=S.chats[c]||{with:u};await loadPub(u);if(S.chats[c].ok)watch(c);m.remove();openChat(c)}catch{e.textContent='Recherche impossible.'}},1]]);setTimeout(()=>i.focus(),50)};
-$('#edit').onclick=()=>{S.edit=!S.edit;$('#edit').textContent=S.edit?'Terminé':'Modifier';renderList()};
-$('#q').oninput=renderList;
-
-/* ===== Réglages ===== */
-$('#gear').onclick=openSettings;
-async function setPseudo(p,i){if(!/^[\p{L}\p{N}_-]{2,20}$/u.test(p)){toast('Pseudo : 2 à 20 lettres, chiffres, - ou _.');return}const old=S.pubs[S.me].pseudo,k=pk(p);if(k===pk(old)&&p===old)return;
- try{const x=(await get(ref(db,`index/pseudo/${k}`))).val();if(x&&x!==S.me){toast('Pseudo déjà pris.');i.value=old;return}
-  await update(ref(db),{[`index/pseudo/${pk(old)}`]:null,[`index/pseudo/${k}`]:S.me,[`users/${S.me}/pub/pseudo`]:p});S.pubs[S.me].pseudo=p;persist();toast('Pseudo mis à jour')}catch{toast('Modification impossible.');i.value=old}}
-function codeModal(title,ok){const b=h('div','cells'),cs=mk(b),e=h('div','msg-err');b.style.margin='14px 0';modal(title,[b,e],[['Enregistrer',async m=>{const v=val(cs);if(v.length<6){e.textContent='6 chiffres requis.';return}await ok(v);m.remove()},1]]);setTimeout(()=>cs[0].focus(),50)}
-function openSettings(){const s=$('#sheet'),y=s.scrollTop;s.textContent='';const hd=h('div','shd');hd.append(h('b','','Réglages'));const ok=h('button','gl','Terminé');ok.onclick=()=>s.classList.remove('on');hd.append(ok);s.append(hd);
- const grp=t=>{if(t)s.append(h('h3','gt',t));const g=h('div','grp');s.append(g);return g},row=(g,l,c)=>{const r=h('div','srow');r.append(h('span','',l));c&&r.append(c);g.append(r);return r};
- const tog=(k,f)=>{const i=h('input','sw');i.type='checkbox';i.checked=ST[k];i.onchange=async()=>{ST[k]=i.checked;if(f&&await f(i.checked)===false){ST[k]=false;i.checked=false}save()};return i};
- const sws=k=>{const w=h('div','sws');COLS.forEach(c=>{const b=h('button','swc'+(ST[k]===c?' on':''));b.style.background=c;b.setAttribute('aria-label',c);b.onclick=()=>{ST[k]=c;save();openSettings()};w.append(b)});const ci=h('input');ci.type='color';ci.value=ST[k];ci.onchange=()=>{ST[k]=ci.value;save();openSettings()};w.append(ci);return w};
- const rng=(k,mn,mx,st)=>{const i=h('input');i.type='range';i.min=mn;i.max=mx;i.step=st;i.value=ST[k];i.oninput=()=>{ST[k]=+i.value;applyST();drawSoon()};i.onchange=save;return i};
- let g=grp('Profil');const p=S.pubs[S.me]||{};const a=avatar(S.me,72);a.classList.add('big-av');a.onclick=()=>pick(async f=>{const d=await shrink(f,160,.8);await set(ref(db,`users/${S.me}/pub/av`),d);S.pubs[S.me].av=d;persist();openSettings()});
- row(g,'Photo de profil',a);const pi=h('input');pi.type='text';pi.value=p.pseudo||'';pi.maxLength=20;pi.onchange=()=>setPseudo(pi.value.trim(),pi);row(g,'Pseudo',pi);
- g=grp('Apparence');const th=h('div','seg');th.style.cssText='margin:0;width:100%';[['dark','Sombre'],['light','Clair'],['auto','Auto']].forEach(([k,l])=>{const b=h('button','',l);b.setAttribute('aria-selected',ST.theme===k);b.onclick=()=>{ST.theme=k;save();openSettings()};th.append(b)});th.style.gridTemplateColumns='repeat(3,1fr)';row(g,'Thème',th);
- row(g,'Couleur des bulles',sws('bubble'));row(g,'Couleur des icônes',sws('acc'));row(g,'Taille du texte',rng('fs',14,22,1));
- const wg=h('div','wps');Object.keys(WPS).forEach(k=>{const b=h('button',ST.wp===k?'on':'',k);b.style.background=WPS[k];if(k==='clair')b.style.color='#000';b.onclick=()=>{ST.wp=k;save();openSettings()};wg.append(b)});
- const pb=h('button','',L('wpimg')?'Ma photo':'+ Photo');if(L('wpimg'))pb.style.background=`url(${L('wpimg')}) center/cover`;pb.className=ST.wp==='img'?'on':'';pb.onclick=()=>pick(async f=>{if(!W('wpimg',await shrink(f,1200,.7))){toast('Image trop lourde.');return}ST.wp='img';save();openSettings()});wg.append(pb);
- row(g,'Fond d’écran').append(wg);row(g,'Assombrir le fond',rng('dim',0,.8,.05));
- g=grp('Notifications');row(g,'Notifications',tog('notif',async on=>{if(!on)return;if(!window.Notification){toast('Non supporté sur ce navigateur.');return false}const r=await Notification.requestPermission();if(r!=='granted'){toast('Notifications refusées par le navigateur.');return false}}));
- row(g,'Son « ding »',tog('ding',on=>{if(on)ding()}));row(g,'Aperçu du message',tog('prev'));row(g,'Accusés de lecture',tog('rcpt'));
- g=grp('Sécurité');const ti=h('input','sw');ti.type='checkbox';ti.checked=!!S.tfa;ti.onchange=()=>{if(ti.checked){ti.checked=false;codeModal('Second code à 6 chiffres',async v=>{await set(ref(db,`users/${S.me}/priv/tfa`),await sha(S.me+v));S.tfa=true;toast('Double authentification activée');openSettings()})}else{remove(ref(db,`users/${S.me}/priv/tfa`));S.tfa=false;toast('Double authentification désactivée')}};row(g,'Double authentification',ti);
- g=grp('Application');const standalone=matchMedia('(display-mode:standalone)').matches||navigator.standalone;if(!standalone){const b=h('button','lnk','Installer');b.onclick=install;row(g,'Installer Talco Exchange',b)}
- const cl=h('button','lnk','Vider');cl.onclick=()=>{S.msgs={};S.lr={};persist();W('msgs',{});toast('Cache local vidé');drawSoon()};row(g,'Cache local des conversations',cl);
- g=grp('Informations');[['Règles d’utilisation','regles'],['Données','donnees'],['Confidentialité','confid']].forEach(([l,k])=>{const b=h('button','lnk','Lire');b.onclick=()=>legal(k);row(g,l,b)});row(g,'Contact',h('span','','talcoitn@gmail.com')).lastChild.style.color='var(--sub)';row(g,'Talco Exchange · TalcoAdministration · Groupe Talco').style.color='var(--sub)';
- g=grp();const lo=h('button','red','Se déconnecter');lo.onclick=logout;row(g,'',lo);const da=h('button','red','Supprimer mon compte');da.onclick=delAcc;row(g,'',da);
- s.classList.add('on');s.scrollTop=y}
-async function delAcc(){if(!confirm('Supprimer définitivement ton compte et tes données ?'))return;try{const p=S.pubs[S.me]||{},pr=(await get(ref(db,`users/${S.me}/priv`))).val()||{},up={[`users/${S.me}`]:null,[`userChats/${S.me}`]:null,[`index/pseudo/${pk(p.pseudo||'')}`]:null};if(pr.email)up[`index/email/${ek(pr.email)}`]=null;if(pr.phone)up[`index/phone/${pr.phone}`]=null;await update(ref(db),up);await deleteUser(auth.currentUser);localStorage.removeItem('tx:last');wipe();location.reload()}catch{toast('Déconnecte-toi, reconnecte-toi puis réessaie.')}}
-
-/* ===== Installation PWA ===== */
-const iosNo=/iphone|ipad/i.test(navigator.userAgent)&&!navigator.standalone;
-function install(){if(DP){DP.prompt();DP=null}else toast('Sur iPhone : Partager › Sur l’écran d’accueil.')}
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();DP=e;$('#inst').hidden=false});if(iosNo)$('#inst').hidden=false;$('#inst').onclick=install;
-if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
-
-
-/* ===== Écran d'ouverture : 1 s d'apparition, fondu noir, puis le site (une fois tout chargé) ===== */
-let authDone;const authP=new Promise(r=>authDone=r);setTimeout(()=>authDone(),3500);
-(async()=>{await Promise.all([new Promise(r=>setTimeout(r,1400)),authP,document.readyState==='complete'?0:new Promise(r=>addEventListener('load',r))]);const sp=$('#splash');sp.classList.add('f');setTimeout(()=>sp.classList.add('o'),480);setTimeout(()=>sp.remove(),1200)})();
-
-/* ===== Démarrage ===== */
-applyST();sync();if(!L('session'))setStep('login');else{S.me=L('session').uid;bootApp()}
-onAuthStateChanged(auth,u=>{authDone();if(u){if(PEND)return;if(!S.me||!booted||!S.pubs[u.uid]||!S.pubs[u.uid]._t)enter(u);else{S.me=u.uid;startSync();loadPub(u.uid)}}else if(!PEND&&navigator.onLine&&L('session')){showAuth()}});
-addEventListener('online',()=>{Object.entries(S.msgs).forEach(([c,o])=>Object.values(o).forEach(m=>m.pending&&S.chats[c]&&flush(c,m.id)))});
-</script>
+<noscript><p style="color:#fff;padding:24px;font-family:sans-serif">Talco Exchange a besoin de JavaScript.</p></noscript>
+<script type="module" src="js/00-firebase.js"></script>
 </body>
 </html>
