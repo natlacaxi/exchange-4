@@ -11,6 +11,13 @@ Messagerie + réseau social — Firebase (Auth + Realtime Database), PWA install
 
 Mise en page : barre d'onglets en bas sur mobile, rail latéral + 2 colonnes sur grand écran. Orientation libre.
 
+## Nouveautés v3 (Apple Messages · iOS 26 « Liquid Glass »)
+- Interface refaite : liste (épinglés, filtres, mode Modifier, recherche messages), conversation (queues de bulles, Tapback, menu « soulevé », réponses/fils, modification, annuler l'envoi, saisie en cours, vocaux, vidéos, fichiers, aperçus de liens, recherche dans la conversation).
+- Français / anglais (Réglages › Langue, ou bouton FR · EN sur la connexion). Dictionnaire : `js/00a-en.js`.
+- Clavier : l'interface ne bouge plus, seule la zone de saisie se place au-dessus (`js/01b-keyboard.js`).
+- Administratif : 10 documents (`js/16-legal.js`) + bannière cookies avec consentement (`js/17-cookies.js`) ; **complète `PUB` en haut de `16-legal.js`** (adresse, SIREN, directeur de publication) et fais relire par un juriste.
+- Création de compte : erreurs Firebase explicites, réparation des comptes « orphelins ».
+
 ## Structure
 ```
 index.html            coquille HTML

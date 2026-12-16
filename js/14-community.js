@@ -1,5 +1,6 @@
 /* ===== Communauté : salon général ouvert à tous + sujets de discussion ===== */
 const CATS=[['gen','Général','💬'],['q','Questions','❓'],['idee','Idées','💡'],['fun','Détente','🎮'],['ann','Annonces','📣']];
+CATS.forEach(c=>c[1]=tr(c[1]));
 const CM={top:[],lng:[],posts:{},cat:'all',on:0,view:null,off:null,seen:L('lseen',0),last:0};
 const catOf=k=>CATS.find(c=>c[0]===k)||CATS[0],snip=(t,n)=>(t||'').replace(/\s+/g,' ').slice(0,n),pl=(n,w)=>`${n} ${w}${n>1?'s':''}`;
 function cmStart(){if(CM.on||!S.me)return;CM.on=1;if(!CM.seen){CM.seen=Date.now();W('lseen',CM.seen)}
@@ -38,12 +39,9 @@ function postEl(p,t,op){const r=h('div','post'+(op?' op':'')),av=avatar(p.by,40)
  const lk=p.likes||{},on=!!lk[S.me],a=h('div','pact'),l=h('button',on?'on':'',(on?'❤️ ':'🤍 ')+(Object.keys(lk).length||''));l.onclick=()=>cLike(p,t,op,!on);a.append(l);
  const mine=p.by===S.me,m=h('button','',mine?'Supprimer':'Signaler');m.onclick=()=>mine?cRm(p,t,op):cReport((op?t.id:p.id),p.by,p.text||t.title);a.append(m);b.append(a);r.append(b);return r}
 const cLike=(p,t,op,on)=>set(ref(db,(op?`topics/${t.id}`:`topicPosts/${t.id}/${p.id}`)+`/likes/${S.me}`),on?true:null).catch(()=>toast('Action impossible.'));
-async function cRm(p,t,op){if(!confirm(op?'Supprimer ce sujet et toutes ses réponses ?':'Supprimer cette réponse ?'))return;
+async function cRm(p,t,op){if(!await ask(tr(op?'Supprimer ce sujet et toutes ses réponses ?':'Supprimer cette réponse ?'),'Supprimer',1))return;
  try{if(op){await update(ref(db),{[`topics/${t.id}`]:null,[`topicPosts/${t.id}`]:null});cmClose()}else{await remove(ref(db,`topicPosts/${t.id}/${p.id}`));runTransaction(ref(db,`topics/${t.id}/n`),v=>Math.max(0,(v||1)-1))}}catch{toast('Suppression impossible.')}}
 async function cReport(id,from,t){try{await push(ref(db,'reports'),{cid:'community',mid:id,by:S.me,from,t:snip(t,300),ts:Date.now()});toast('Signalé à TalcoAdministration.')}catch{toast('Signalement impossible.')}}
-function pop(el,items){if(S.menu)return;S.menu=1;const ov=h('div','ov'),mn=h('div','menu'),close=()=>{ov.remove();mn.remove();S.menu=0};ov.onclick=close;
- items.forEach(([l,f,red])=>{const a=h('button','it'+(red?' red':''),l);a.onclick=()=>{close();f()};mn.append(a)});document.body.append(ov,mn);
- const r=el.getBoundingClientRect(),w=240;mn.style.left=Math.max(10,Math.min(innerWidth-w-10,r.right-w))+'px';mn.style.top=Math.max(10,Math.min(innerHeight-mn.offsetHeight-10,r.bottom+6))+'px'}
 /* composer */
 const cin=$('#cinp'),cgrow=()=>{cin.style.height='auto';cin.style.height=Math.min(cin.scrollHeight,120)+'px';$('#csnd').hidden=!cin.value.trim()};
 async function cSend(){const t=cin.value.trim(),v=CM.view;if(!t||!v)return;const now=Date.now();if(now-CM.last<1200){toast('Doucement 🙂');return}CM.last=now;cin.value='';cgrow();

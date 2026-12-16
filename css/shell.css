@@ -1,6 +1,6 @@
 /* ===== Coquille : onglets, panneaux et adaptation à l'écran (mobile → bureau) ===== */
-:root{--rail:0px;--tbh:calc(58px + var(--sab))}
-#tabs{position:fixed;left:0;right:0;bottom:0;z-index:4;height:var(--tbh);padding:6px 8px var(--sab);display:flex;justify-content:space-around;background:var(--glass);-webkit-backdrop-filter:blur(24px) saturate(1.7);backdrop-filter:blur(24px) saturate(1.7);border-top:.5px solid var(--sep)}
+:root{--rail:0px}
+#tabs{position:fixed;z-index:4;display:flex;justify-content:space-around;background:var(--glass);-webkit-backdrop-filter:blur(24px) saturate(1.7);backdrop-filter:blur(24px) saturate(1.7);border-top:.5px solid var(--sep)}
 #tabs button{position:relative;flex:1;max-width:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:600;color:var(--sub);border-radius:14px;transition:color .15s}
 #tabs button[aria-selected=true]{color:var(--brand-text)}
 #tabs svg{width:25px;height:25px}
@@ -14,7 +14,7 @@ body[data-tab=msg] :is(#comm,#cdet,#ppl),body[data-tab=com] :is(#list,#chat,#ppl
 .foot{background:linear-gradient(transparent,var(--bg) 40%)}
 #chat .foot{background:none}
 @media(min-width:820px){
- :root{--rail:80px;--tbh:0px}
+ :root{--rail:80px}
  #tabs{top:0;right:auto;width:var(--rail);height:auto;flex-direction:column;justify-content:flex-start;gap:6px;padding:calc(18px + var(--sat)) 8px 18px;border-top:0;border-right:.5px solid var(--sep);z-index:6}
  #tabs button{flex:none;width:100%;height:64px;max-width:none}
  #tabs button:hover{background:var(--fill)}

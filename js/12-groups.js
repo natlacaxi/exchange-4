@@ -20,11 +20,11 @@ function groupModal(){const sel=new Set(),n=h('input','fld'),chips=h('div','mchi
   try{await update(ref(db),{[`chats/${cid}/members`]:mem,[`chats/${cid}/meta`]:{name:nm,owner:S.me,ts:Date.now()}});
    await update(ref(db),Object.fromEntries(all.map(u=>[`userChats/${u}/${cid}`,{g:1}])));
    S.chats[cid]={g:1,name:nm,members:mem,owner:S.me,ok:1};watch(cid);m.remove();setTab('msg');openChat(cid);
-   send({text:`👋 ${name(S.me)} a créé le groupe « ${nm} »`})}catch(x){console.warn(x);e.textContent='Création impossible.'}},1]])}
+   send({text:`👋 « ${nm} »`})}catch(x){console.warn(x);e.textContent='Création impossible.'}},1]])}
 $('#new').onclick=()=>modal('Nouvelle discussion',[],[['Message privé',m=>{m.remove();setTab('ppl');$('#pq').focus()},1],['Nouveau groupe',m=>{m.remove();groupModal()}]]);
 $('#who').onclick=()=>{const c=S.cur,x=S.chats[c];if(!x)return;if(!x.g){showProfile(x.with);return}
  const w=h('div','pf'),ls=h('div','mlist');w.append(cav(c,84),h('div','pfn',gsub(c)));
  const draw=()=>{ls.textContent='';Object.keys(x.members||{}).forEach(u=>{const r=h('button','mrow');r.append(avatar(u,36),h('span','',name(u)+(u===x.owner?' · admin':'')+(u===S.me?' (toi)':'')));r.onclick=()=>{if(u!==S.me)showProfile(u)};ls.append(r)})};draw();
  const add=picker(new Set(Object.keys(x.members||{})),async u=>{try{await update(ref(db),{[`chats/${c}/members/${u}`]:true});await update(ref(db),{[`userChats/${u}/${c}`]:{g:1}});x.members={...x.members,[u]:true};draw();toast(name(u)+' ajouté')}catch{toast('Ajout impossible.')}});
- modal(x.name||'Groupe',[w,ls,h('p','','Ajouter quelqu’un'),add],[['Quitter le groupe',async m=>{if(!confirm('Quitter ce groupe ?'))return;
+ modal(x.name||'Groupe',[w,ls,h('p','','Ajouter quelqu’un'),add],[['Quitter le groupe',async m=>{if(!await ask(tr('Quitter ce groupe ?'),'Quitter',1))return;
   try{await update(ref(db),{[`chats/${c}/members/${S.me}`]:null,[`userChats/${S.me}/${c}`]:null});delete S.chats[c];delete S.msgs[c];persist();m.remove();$('#back').click()}catch{toast('Impossible de quitter.')}}]])};

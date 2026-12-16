@@ -2,7 +2,7 @@
 <html lang="fr" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=overlays-content">
 <title>Talco Exchange — messagerie & communauté</title>
 <meta name="description" content="Messages privés, groupes, communauté et personnes — Talco Exchange.">
 <meta name="theme-color" content="#000000">
@@ -10,9 +10,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Talco Exchange"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png">
 <link rel="icon" href="favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
 <script>if(localStorage.getItem('tx:session'))document.documentElement.classList.add('s')</script>
 <link rel="stylesheet" href="css/base.css">
@@ -23,39 +24,66 @@
 <link rel="stylesheet" href="css/community.css">
 <link rel="stylesheet" href="css/shell.css">
 <link rel="stylesheet" href="css/motion.css">
+<link rel="stylesheet" href="css/apple.css">
 </head>
 <body data-tab="msg">
-<div id="splash"><div class="sp"><img src="icons/icon-192.png" alt=""><b>Talco Exchange</b></div></div>
-<main id="auth"><div class="auth-wrap"><div class="auth-card"><div class="auth-brand"><img class="auth-logo" src="icons/icon-192.png" width="88" height="88" alt="Logo Talco Exchange">
-  <h1>Talco Exchange</h1><p class="auth-tag">Tes messages, partout, avec ton code à 6 chiffres.</p></div><div class="auth-form">
-  <div class="seg" role="tablist"><button role="tab" id="tLogin" aria-selected="true">Se connecter</button><button role="tab" id="tCreate" aria-selected="false">Créer un compte</button></div>
-  <p class="lead" id="lead"></p>
-  <div id="s0"><input class="fld" id="em" type="email" placeholder="Adresse e-mail" autocomplete="email"><div class="cells" id="c0"></div></div>
-  <div id="s1" hidden><input class="fld" id="fn" placeholder="Prénom" autocomplete="given-name"><input class="fld" id="ln" placeholder="Nom" autocomplete="family-name"></div>
-  <div id="s2" hidden><input class="fld" id="em2" type="email" placeholder="Adresse e-mail" autocomplete="email"><input class="fld" id="ph" type="tel" placeholder="Téléphone" autocomplete="tel"></div>
-  <div id="s3" hidden><div class="cells" id="c1"></div><button class="linkbtn" id="gen">Générer un code au hasard</button>
-    <label class="chk"><input type="checkbox" class="sw" id="tf"> Double authentification</label><div class="cells" id="c2" hidden style="margin-top:12px"></div></div>
-  <div class="msg-err" id="err" role="alert"></div>
-  <button class="btn-main" id="authBtn" disabled></button>
-  <button class="linkbtn" id="bk" hidden>Retour</button><button class="linkbtn" id="other" hidden>Utiliser un autre compte</button>
-  <button class="linkbtn" id="inst" hidden>Installer l’application</button>
-  <p class="fine" id="fine"></p>
-</div></div><p class="fine"><a href="#" id="lg1" style="color:inherit">Règles d’utilisation</a> · <a href="#" id="lg2" style="color:inherit">Données</a> · <a href="#" id="lg3" style="color:inherit">Confidentialité</a></p></div></main>
+<div id="splash"><div class="sp"><img src="icons/icon-192.png" alt="" width="84" height="84"><b>Talco Exchange</b></div></div>
+
+<main id="auth">
+ <div class="aura" aria-hidden="true"><i></i><i></i><i></i></div>
+ <button class="gl langbtn" id="langBtn" aria-label="Language">FR · EN</button>
+ <div class="auth-wrap">
+  <div class="auth-card">
+   <div class="auth-brand">
+    <img class="auth-logo" src="icons/icon-512.png" width="128" height="128" alt="Talco Exchange">
+    <h1>Talco Exchange</h1>
+    <p class="auth-tag">Tes messages, partout, avec ton code à 6 chiffres.</p>
+   </div>
+   <div class="auth-form">
+    <div class="seg" role="tablist"><button role="tab" id="tLogin" aria-selected="true">Se connecter</button><button role="tab" id="tCreate" aria-selected="false">Créer un compte</button></div>
+    <p class="lead" id="lead"></p>
+    <div id="s0"><input class="fld" id="em" type="email" placeholder="Adresse e-mail" autocomplete="email" enterkeyhint="next"><div class="cells" id="c0"></div></div>
+    <div id="s1" hidden><input class="fld" id="fn" placeholder="Prénom" autocomplete="given-name" enterkeyhint="next"><input class="fld" id="ln" placeholder="Nom" autocomplete="family-name" enterkeyhint="next"></div>
+    <div id="s2" hidden><input class="fld" id="em2" type="email" placeholder="Adresse e-mail" autocomplete="email" enterkeyhint="next"><input class="fld" id="ph" type="tel" placeholder="Téléphone" autocomplete="tel"></div>
+    <div id="s3" hidden>
+     <div class="cells" id="c1"></div><button class="linkbtn" id="gen" type="button">Générer un code au hasard</button>
+     <label class="chk"><input type="checkbox" class="sw" id="tf"> Double authentification</label><div class="cells" id="c2" hidden style="margin-top:12px"></div>
+     <label class="chk agree"><input type="checkbox" class="sw" id="ok1"> <span>J’ai lu et j’accepte les <a href="#" data-doc="terms">Conditions d’utilisation</a> et la <a href="#" data-doc="privacy">Politique de confidentialité</a>.</span></label>
+     <label class="chk agree"><input type="checkbox" class="sw" id="ok2"> <span>Je confirme avoir au moins 15 ans (ou l’accord de mes parents).</span></label>
+    </div>
+    <div class="msg-err" id="err" role="alert"></div>
+    <button class="btn-main" id="authBtn" disabled></button>
+    <button class="linkbtn" id="bk" hidden>Retour</button><button class="linkbtn" id="other" hidden>Utiliser un autre compte</button>
+    <button class="linkbtn" id="inst" hidden>Installer l’application</button>
+    <p class="fine" id="fine"></p>
+   </div>
+  </div>
+  <nav class="legalnav" aria-label="Informations légales"><a href="#" data-doc="terms">Conditions</a><a href="#" data-doc="privacy">Confidentialité</a><a href="#" data-doc="cookies">Cookies</a><a href="#" data-doc="community">Règles</a><a href="#" data-doc="notice">Mentions légales</a><a href="#" data-cookies>Gérer les cookies</a></nav>
+ </div>
+</main>
 
 <div id="app">
  <section class="pane" id="list">
-  <div class="top"><button class="gl" id="edit">Modifier</button><button class="gl ic" id="gear" aria-label="Réglages"></button></div>
-  <h1 class="big">Messages</h1><div id="rows"></div>
-  <div class="bar"><label class="gl srch"><span id="si"></span><input id="q" placeholder="Recherche" autocomplete="off"><span id="mi"></span></label><button class="gl ic" id="new" aria-label="Nouveau message"></button></div>
+  <div class="top"><button class="gl" id="edit">Modifier</button><button class="gl ic" id="filt" aria-label="Filtres"></button></div>
+  <h1 class="big" id="ltitle">Messages</h1>
+  <div id="rows"></div>
+  <div id="eact" hidden><button class="gl" id="eread">Tout lire</button><button class="gl red" id="edel">Supprimer</button></div>
+  <div class="bar"><label class="gl srch"><span id="si"></span><input id="q" type="search" placeholder="Recherche" autocomplete="off" enterkeyhint="search"><button id="mi" aria-label="Dictée vocale" hidden></button></label><button class="gl ic" id="new" aria-label="Nouveau message"></button></div>
  </section>
+
  <section class="pane" id="chat">
   <div id="wp"></div><div id="wpd"></div><div id="none">Sélectionne une conversation</div>
-  <div class="chead"><button class="gl back" id="back" aria-label="Retour"></button><button class="who" id="who"></button><button class="gl ic" id="vid" aria-label="Appel vidéo"></button></div>
+  <div class="chead"><button class="gl ic back" id="back" aria-label="Retour"></button><button class="who" id="who"></button><button class="gl ic" id="csrch" aria-label="Rechercher dans la conversation"></button></div>
+  <div id="csbar" hidden><label class="gl srch"><span id="csi"></span><input id="csq" type="search" placeholder="Rechercher dans la conversation" autocomplete="off"><span id="csn"></span></label><button class="gl ic" id="csu" aria-label="Précédent"></button><button class="gl ic" id="csd" aria-label="Suivant"></button></div>
   <div id="msgs"></div>
-  <div class="foot"><div id="repbar" hidden></div><div class="comp"><button class="gl ic" id="plus" aria-label="Photo"></button>
-   <div class="gl field"><textarea id="inp" rows="1" placeholder="Message"></textarea><span id="wv"></span><button id="snd" hidden aria-label="Envoyer"></button></div></div></div>
-  <input type="file" id="file" accept="image/*" hidden>
+  <div class="foot">
+   <div id="repbar" hidden></div>
+   <div class="comp" id="comp"><button class="gl ic" id="plus" aria-label="Pièces jointes"></button>
+    <div class="gl field"><textarea id="inp" rows="1" placeholder="Message" enterkeyhint="send"></textarea><button id="wv" aria-label="Message vocal"></button><button id="snd" hidden aria-label="Envoyer"></button></div></div>
+   <div class="comp rec" id="rec" hidden><button class="gl ic" id="rcx" aria-label="Annuler l’enregistrement"></button><div class="gl field recfield"><i class="recdot"></i><span id="rct">0:00</span><div id="rcw"></div></div><button class="gl ic sendb" id="rcs" aria-label="Envoyer le message vocal"></button></div>
+  </div>
  </section>
+
  <section class="pane" id="comm">
   <div class="top"><button class="gl ic" id="gear2" aria-label="Réglages"></button><button class="gl ic" id="cnew" aria-label="Nouveau sujet"></button></div>
   <h1 class="big">Communauté</h1><div id="cbody"></div>
@@ -63,7 +91,7 @@
  <section class="pane" id="ppl">
   <div class="top"><span></span><button class="gl ic" id="gear3" aria-label="Réglages"></button></div>
   <h1 class="big">Personnes</h1>
-  <label class="gl srch pq"><span id="psi"></span><input id="pq" placeholder="Pseudo, e-mail ou numéro" autocomplete="off"></label>
+  <label class="gl srch pq"><span id="psi"></span><input id="pq" type="search" placeholder="Pseudo, e-mail ou numéro" autocomplete="off"></label>
   <div class="seg pseg"><button aria-selected="true" data-p="dir">Annuaire</button><button aria-selected="false" data-p="fol">Abonnements</button></div>
   <div id="prows"></div>
  </section>
@@ -71,13 +99,13 @@
   <div id="cnone">Ouvre le salon ou un sujet</div>
   <div class="cbar"><button class="gl ic" id="cback" aria-label="Retour"></button><div class="ctt" id="ctt"></div></div>
   <div id="cmsgs"></div>
-  <div class="foot"><div class="comp"><div class="gl field"><textarea id="cinp" rows="1" placeholder="Écrire…"></textarea><button id="csnd" aria-label="Envoyer" hidden></button></div></div></div>
+  <div class="foot"><div class="comp"><div class="gl field"><textarea id="cinp" rows="1" placeholder="Écrire…" enterkeyhint="send"></textarea><button id="csnd" aria-label="Envoyer" hidden></button></div></div></div>
  </section>
  <nav id="tabs" aria-label="Navigation"></nav>
  <div class="sheet" id="sheet"></div>
 </div>
-<div id="toast"></div>
-
+<div id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="file" hidden>
 <noscript><p style="color:#fff;padding:24px;font-family:sans-serif">Talco Exchange a besoin de JavaScript.</p></noscript>
 <script type="module" src="js/00-firebase.js"></script>
 </body>
